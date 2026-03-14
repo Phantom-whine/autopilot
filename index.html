@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SEO Autopilot PRO</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -24,13 +23,11 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 .screen{display:none!important}
 .screen.active{display:flex!important}
-/* inputs */
 .ti{background:transparent;border:none;outline:none;font-family:inherit;font-size:13px;color:var(--green);caret-color:var(--green)}
 .ti::placeholder{color:var(--dim)}
 .ti-w{color:var(--text)}
 .iw{border:1px solid var(--border2);padding:8px 11px;display:flex;align-items:center;gap:7px;border-radius:var(--r);transition:border-color .15s;background:var(--bg3)}
 .iw:focus-within{border-color:var(--border3)}
-/* buttons */
 .btn{border:1px solid var(--border2);background:transparent;color:var(--text);font-family:inherit;font-size:11px;padding:4px 11px;border-radius:var(--r);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .btn:hover{border-color:#3a3a3a;background:var(--bg3)}
 .btn-g{border-color:rgba(0,232,122,.2);color:var(--green)}
@@ -45,39 +42,33 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
 .btn-b:hover{background:rgba(94,207,223,.06)}
 .cta{background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.25);color:var(--green);font-family:inherit;font-size:12px;padding:9px 16px;border-radius:var(--r);cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
 .cta:hover{background:rgba(0,232,122,.17)}
-/* toggle */
 .tog{width:36px;height:19px;border-radius:10px;background:var(--bg4);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:1px solid var(--border2)}
 .tog.on{background:rgba(0,232,122,.18);border-color:rgba(0,232,122,.35)}
 .tog-th{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#555;transition:.2s}
 .tog.on .tog-th{transform:translateX(17px);background:var(--green)}
-/* status */
 .sb{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;white-space:nowrap}
 .sb-processing{background:rgba(179,136,255,.1);border:1px solid rgba(179,136,255,.18);color:var(--purple)}
-.sb-scheduled{background:rgba(85,85,85,.12);border:1px solid rgba(85,85,85,.2);color:var(--dim)}
+.sb-scheduled{background:rgba(94,207,223,.08);border:1px solid rgba(94,207,223,.18);color:var(--blue)}
 .sb-declined{background:rgba(255,92,92,.08);border:1px solid rgba(255,92,92,.18);color:var(--red)}
 .sb-published{background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.2);color:var(--green)}
 .sb-pending{background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.2);color:var(--yellow)}
 .sb-draft{background:rgba(94,207,223,.1);border:1px solid rgba(94,207,223,.2);color:var(--blue)}
-/* agent tag */
+.sb-outline{background:rgba(179,136,255,.08);border:1px solid rgba(179,136,255,.2);color:var(--purple)}
+.sb-writing{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);color:var(--teal)}
 .atag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:var(--r);background:#131320;border:1px solid #252540;color:var(--purple);font-size:10px;vertical-align:middle;margin:0 2px}
-/* group */
 .grp{border:1px solid var(--border);border-radius:var(--r2);margin:5px 8px;overflow:hidden}
 .grp-hdr{padding:7px 11px;background:var(--bg3);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;gap:8px;min-height:34px}
 .grp-hdr:hover{background:var(--bg4)}
 .grp-body{border-top:1px solid var(--border)}
-/* art row */
-.ar{padding:9px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .1s}
+.ar{padding:9px 13px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;cursor:pointer;transition:background .1s}
 .ar:hover{background:var(--bg3)}
 .ar:last-child{border-bottom:none}
-/* side panel */
-.sp{position:fixed;right:0;top:0;bottom:0;width:360px;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;z-index:60;transform:translateX(100%);transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.sp{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;z-index:60;transform:translateX(100%);transition:transform .2s cubic-bezier(.4,0,.2,1)}
 .sp.open{transform:translateX(0)}
-/* modal */
 .mo{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:80;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
 .mo.open{display:flex}
-.mb{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r3);display:flex;flex-direction:column;max-height:85vh;overflow:hidden}
+.mb{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r3);display:flex;flex-direction:column;max-height:88vh;overflow:hidden}
 .ms{overflow-y:auto}
-/* misc */
 .sec-hdr{padding:7px 13px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:2}
 .srow{padding:8px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px}
 .crow{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
@@ -91,6 +82,15 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
 .fi{animation:fi .2s ease}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .pulse{animation:pulse 2s ease infinite}
+.tip{position:relative;display:inline-flex;align-items:center}
+.tip:hover .tip-box{display:block}
+.tip-box{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a1a2e;border:1px solid #2a2a4a;color:var(--text2);font-size:10px;padding:6px 10px;border-radius:var(--r);white-space:nowrap;z-index:300;pointer-events:none;max-width:220px;white-space:normal;text-align:center}
+.qtab{padding:5px 12px;font-size:11px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.qtab.active{color:var(--green);border-bottom-color:var(--green)}
+.day-col{flex:1;min-width:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.day-hdr{padding:5px 7px;background:var(--bg3);font-size:10px;text-align:center;border-bottom:1px solid var(--border)}
+.outline-sec{padding:5px 10px;border-bottom:1px solid var(--border);font-size:11px}
+.outline-sec:last-child{border-bottom:none}
 </style>
 </head>
 <body>
@@ -104,7 +104,7 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
         <span style="color:var(--green);font-weight:700;font-size:17px">seo</span><span style="font-weight:700;font-size:17px">autopilot</span>
         <span style="background:rgba(255,140,0,.12);color:var(--orange);font-size:9px;padding:2px 7px;border-radius:4px;border:1px solid rgba(255,140,0,.22)">PRO</span>
       </div>
-      <div style="color:var(--dim);font-size:11px">AI-powered SEO that runs while you sleep</div>
+      <div style="color:var(--dim);font-size:11px">AI-powered SEO content — set it and forget it</div>
     </div>
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r3);overflow:hidden">
       <div style="padding:8px 14px;border-bottom:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;gap:7px">
@@ -159,7 +159,7 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
           <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px">
             <div style="font-size:11px;margin-bottom:2px">Posts per week</div>
-            <div style="color:var(--dim);font-size:10px;margin-bottom:9px">articles to publish</div>
+            <div style="color:var(--dim);font-size:10px;margin-bottom:9px">How many articles to publish each week</div>
             <div style="display:flex;align-items:center;gap:10px">
               <button class="btn" style="width:22px;height:22px;padding:0;justify-content:center" onclick="chPPW(-1)">-</button>
               <span id="ppw-v" style="color:var(--green);font-size:14px;font-weight:700;min-width:18px;text-align:center">3</span>
@@ -168,7 +168,7 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
           </div>
           <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px">
             <div style="font-size:11px;margin-bottom:2px">Article length</div>
-            <div style="color:var(--dim);font-size:10px;margin-bottom:9px">target word count</div>
+            <div style="color:var(--dim);font-size:10px;margin-bottom:9px">Target word count per article</div>
             <div style="display:flex;gap:5px">
               <button class="btn" id="wlen-800" onclick="setWlen(800,this)" style="font-size:10px;padding:3px 7px">800</button>
               <button class="btn btn-g" id="wlen-1500" onclick="setWlen(1500,this)" style="font-size:10px;padding:3px 7px">1500✓</button>
@@ -176,12 +176,18 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
             </div>
           </div>
         </div>
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-          <div>
-            <div style="font-size:11px;margin-bottom:1px">Autopilot mode</div>
-            <div style="color:var(--dim);font-size:10px">AI researches & writes autonomously</div>
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <div>
+              <div style="font-size:11px;margin-bottom:1px">🤖 Autopilot mode</div>
+              <div style="color:var(--dim);font-size:10px">AI researches, writes & schedules everything automatically</div>
+            </div>
+            <div class="tog on" id="ob-ap-tog" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div>
           </div>
-          <div class="tog on" id="ob-ap-tog" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div>
+          <div style="background:var(--bg4);border-radius:var(--r);padding:7px 9px;font-size:10px;color:var(--dim);margin-top:4px">
+            <strong style="color:var(--text)">Autopilot ON:</strong> Writes & schedules your whole week of content automatically, then pauses until next week.<br>
+            <strong style="color:var(--text)">Autopilot OFF:</strong> Creates outlines for your review — you decide which articles to write and when to publish.
+          </div>
         </div>
         <button class="cta" onclick="launchMain()"><i class="fa-solid fa-bolt"></i> Launch SEO Engine</button>
       </div>
@@ -210,7 +216,7 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
     </div>
     <div style="display:flex;align-items:center;gap:6px">
       <button class="btn btn-o" onclick="openPanel('stats')"><i class="fa-solid fa-chart-line" style="font-size:9px"></i> Stats</button>
-      <button class="btn btn-p" onclick="cmdSend('publish next article')"><i class="fa-solid fa-paper-plane" style="font-size:9px"></i> Publish</button>
+      <button id="publish-btn" class="btn btn-p" onclick="cmdSend('publish next article')" style="display:none"><i class="fa-solid fa-paper-plane" style="font-size:9px"></i> Publish Now</button>
       <div style="position:relative">
         <button class="btn" onclick="togMenu(event)"><i class="fa-solid fa-bars" style="font-size:10px"></i> Menu</button>
         <div id="main-menu" style="display:none;position:absolute;right:0;top:calc(100% + 4px);min-width:215px;background:var(--bg2);border:1px solid var(--border2);z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.85);border-radius:var(--r2)">
@@ -249,44 +255,89 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
       </div>
     </div>
 
-    <!-- queue -->
-    <div style="width:450px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden">
-      <div style="height:36px;padding:0 13px;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
-        <div style="display:flex;align-items:center;gap:7px">
-          <i class="fa-solid fa-list-check" style="color:var(--dim);font-size:10px"></i>
-          <span id="q-domain" style="font-size:12px">Content Queue</span>
+    <!-- queue panel -->
+    <div style="width:460px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden">
+      <!-- queue header + tabs -->
+      <div style="border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0">
+        <div style="height:36px;padding:0 13px;display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:7px">
+            <i class="fa-solid fa-list-check" style="color:var(--dim);font-size:10px"></i>
+            <span id="q-domain" style="font-size:12px">Content Queue</span>
+          </div>
+          <div id="pending-badge" style="display:none;font-size:10px;padding:1px 8px;border-radius:20px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.2);color:var(--yellow)">
+            <i class="fa-solid fa-circle-exclamation" style="font-size:8px"></i> <span id="pending-n">0</span> need review
+          </div>
         </div>
-        <div id="pending-badge" style="display:none;font-size:10px;padding:1px 8px;border-radius:20px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.2);color:var(--yellow)">
-          <i class="fa-solid fa-circle-exclamation" style="font-size:8px"></i> <span id="pending-n">0</span> need review
+        <div style="display:flex;padding:0 7px;border-top:1px solid var(--border)">
+          <div class="qtab active" id="tab-queue" onclick="switchQTab('queue')"><i class="fa-solid fa-list" style="font-size:9px;margin-right:3px"></i>Queue</div>
+          <div class="qtab" id="tab-schedule" onclick="switchQTab('schedule')"><i class="fa-solid fa-calendar-week" style="font-size:9px;margin-right:3px"></i>This Week</div>
+          <div class="qtab" id="tab-published" onclick="switchQTab('published')"><i class="fa-solid fa-check-circle" style="font-size:9px;margin-right:3px"></i>Published</div>
         </div>
       </div>
+
+      <!-- queue content -->
       <div style="flex:1;overflow-y:auto" id="queue-scroll">
-        <div id="empty-state" style="padding:48px 20px;text-align:center;color:var(--dim)">
-          <i class="fa-solid fa-inbox" style="font-size:32px;color:var(--border2);display:block;margin-bottom:12px"></i>
-          <div style="font-size:12px;margin-bottom:6px">No articles yet</div>
-          <div style="font-size:11px;color:var(--dimmer)">Autopilot will generate articles automatically,<br>or use the buttons below to get started</div>
+        <!-- TAB: Queue -->
+        <div id="qtab-queue">
+          <div id="empty-state" style="padding:48px 20px;text-align:center;color:var(--dim)">
+            <i class="fa-solid fa-inbox" style="font-size:32px;color:var(--border2);display:block;margin-bottom:12px"></i>
+            <div style="font-size:12px;margin-bottom:6px">No articles yet</div>
+            <div style="font-size:11px;color:var(--dimmer)">Autopilot will fill your queue automatically,<br>or click <strong style="color:var(--green)">Generate Headlines</strong> below to start</div>
+          </div>
+          <!-- Today's publish alert -->
+          <div id="today-publish-alert" style="display:none;margin:8px 8px 0;background:rgba(0,232,122,.04);border:1px solid rgba(0,232,122,.18);border-radius:var(--r2);padding:9px 12px">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+              <i class="fa-solid fa-calendar-check" style="color:var(--green);font-size:10px"></i>
+              <span style="font-size:11px;color:var(--green);font-weight:600">Publishing today</span>
+              <span id="today-publish-time" style="font-size:10px;color:var(--dim)"></span>
+            </div>
+            <div id="today-publish-title" style="font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+          </div>
+          <div class="sec-hdr" id="wk-hdr" style="display:none;margin-top:2px">
+            <i class="fa-solid fa-calendar-week" style="color:var(--green);font-size:10px"></i>
+            <span style="font-size:12px;font-weight:600">This Week</span>
+            <span style="color:var(--dim);font-size:11px">(<span id="wk-count">0</span>)</span>
+          </div>
+          <div id="wk-list"></div>
+          <div class="sec-hdr" id="nx-hdr" style="display:none;margin-top:2px">
+            <i class="fa-solid fa-calendar-days" style="color:var(--dim);font-size:10px"></i>
+            <span style="font-size:12px;font-weight:600">Upcoming</span>
+            <span style="color:var(--dim);font-size:11px">(<span id="nx-count">0</span>)</span>
+          </div>
+          <div id="nx-list"></div>
+          <div class="sec-hdr" id="outline-hdr" style="display:none;margin-top:2px">
+            <i class="fa-solid fa-list-ol" style="color:var(--purple);font-size:10px"></i>
+            <span style="font-size:12px;font-weight:600">Outlines Ready</span>
+            <span style="color:var(--dim);font-size:11px">(<span id="outline-count">0</span> — click to write full article)</span>
+          </div>
+          <div id="outline-list"></div>
         </div>
-        <div class="sec-hdr" id="wk-hdr" style="display:none">
-          <i class="fa-solid fa-calendar-week" style="color:var(--green);font-size:10px"></i>
-          <span style="font-size:12px;font-weight:600">This Week</span>
-          <span style="color:var(--dim);font-size:11px">(<span id="wk-count">0</span>)</span>
+
+        <!-- TAB: Week Schedule -->
+        <div id="qtab-schedule" style="display:none;padding:10px 8px">
+          <div id="week-cal"></div>
+          <div id="week-ap-status" style="margin-top:10px;padding:9px 11px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);font-size:11px"></div>
         </div>
-        <div id="wk-list"></div>
-        <div class="sec-hdr" id="nx-hdr" style="display:none;margin-top:2px">
-          <i class="fa-solid fa-calendar-days" style="color:var(--green);font-size:10px"></i>
-          <span style="font-size:12px;font-weight:600">Upcoming</span>
-          <span style="color:var(--dim);font-size:11px">(<span id="nx-count">0</span>)</span>
+
+        <!-- TAB: Published -->
+        <div id="qtab-published" style="display:none">
+          <div id="pub-empty" style="padding:40px 20px;text-align:center;color:var(--dim)">
+            <i class="fa-solid fa-newspaper" style="font-size:28px;color:var(--border2);display:block;margin-bottom:10px"></i>
+            <div style="font-size:12px">No published articles yet</div>
+          </div>
+          <div id="pub-list"></div>
         </div>
-        <div id="nx-list"></div>
       </div>
+
+      <!-- queue footer -->
       <div style="flex-shrink:0;border-top:1px solid var(--border);padding:8px 12px;background:var(--bg2);display:flex;align-items:center;gap:6px">
         <button class="btn btn-g" style="font-size:11px;padding:5px 11px" onclick="openHlModal()">
           <i class="fa-solid fa-wand-magic-sparkles" style="font-size:9px"></i> Generate Headlines
         </button>
-        <button class="btn" style="font-size:11px;padding:5px 11px" onclick="addEmptySlot()">
-          <i class="fa-solid fa-plus" style="font-size:9px"></i> Add Slot
+        <button class="btn" style="font-size:11px;padding:5px 11px" onclick="cmdSend('keywords')">
+          <i class="fa-solid fa-key" style="font-size:9px"></i> Find Keywords
         </button>
-        <button class="btn btn-p" style="font-size:11px;padding:5px 11px;margin-left:auto" onclick="cmdSend('suggest what to write next')">
+        <button class="btn btn-p" style="font-size:11px;padding:5px 11px;margin-left:auto" onclick="cmdSend('suggest')">
           <i class="fa-solid fa-robot" style="font-size:9px"></i> Ask Agent
         </button>
       </div>
@@ -299,16 +350,14 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
       <div class="tog on" id="ap-toggle" onclick="toggleAP()"><div class="tog-th"></div></div>
       <span style="font-size:11px">Autopilot: <strong id="ap-label" style="color:var(--green)">ON</strong></span>
       <span style="color:var(--border2)">│</span>
+      <span id="ap-mode-hint" style="color:var(--dim);font-size:10px">schedules & publishes automatically</span>
+      <span style="color:var(--border2)">│</span>
       <span style="color:var(--dim);font-size:11px;cursor:pointer" onclick="openPanel('stats')">
         <i class="fa-solid fa-chart-simple" style="font-size:9px"></i> <span id="stat-visits">—</span> visits/mo
       </span>
       <span style="color:var(--border2)">│</span>
       <span style="color:var(--dim);font-size:11px">
-        <i class="fa-solid fa-key" style="font-size:9px"></i> <span id="stat-kw">—</span> keywords
-      </span>
-      <span style="color:var(--border2)">│</span>
-      <span style="color:var(--dim);font-size:11px">
-        <i class="fa-solid fa-newspaper" style="font-size:9px"></i> <span id="stat-arts">0</span> articles published
+        <i class="fa-solid fa-newspaper" style="font-size:9px"></i> <span id="stat-arts">0</span> published
       </span>
     </div>
     <span style="color:var(--dimmer);font-size:10px">seoautopilot.ai</span>
@@ -327,37 +376,42 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
 
 <!-- ══ HEADLINE MODAL ══ -->
 <div id="hl-modal" class="mo">
-  <div class="mb" style="width:440px">
+  <div class="mb" style="width:460px">
     <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg3)">
       <div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--green)"></i><span style="font-size:13px;font-weight:600">Generate Headline Ideas</span></div>
       <button onclick="closeModal('hl-modal')" style="background:none;border:none;color:var(--dim);cursor:pointer;font-family:inherit;width:26px;height:26px;border-radius:var(--r);display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="ms" style="padding:16px">
-      <div style="color:var(--dim);font-size:11px;margin-bottom:12px">Choose how many AI-generated headline ideas to produce:</div>
-      <div style="display:flex;gap:7px;margin-bottom:16px">
-        <button class="btn hl-n" onclick="selHlN(3,this)">3</button>
-        <button class="btn btn-g hl-n" onclick="selHlN(5,this)">5 ✓</button>
-        <button class="btn hl-n" onclick="selHlN(8,this)">8</button>
-        <button class="btn hl-n" onclick="selHlN(10,this)">10</button>
+      <div style="margin-bottom:12px">
+        <div style="color:var(--dim);font-size:10px;margin-bottom:5px;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-tag" style="font-size:9px"></i> Topic focus <span style="color:var(--dimmer)">(optional — defaults to your niche)</span></div>
+        <div class="iw"><i class="fa-solid fa-chevron-right" style="color:var(--green);font-size:9px"></i><input id="hl-topic" type="text" class="ti ti-w" style="flex:1;font-size:12px" placeholder="e.g. beginner workouts, protein powder…"></div>
       </div>
       <div style="margin-bottom:16px">
-        <div style="color:var(--dim);font-size:10px;margin-bottom:5px;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-tag" style="font-size:9px"></i> Topic focus (optional — defaults to your niche)</div>
-        <div class="iw"><i class="fa-solid fa-chevron-right" style="color:var(--green);font-size:9px"></i><input id="hl-topic" type="text" class="ti ti-w" style="flex:1;font-size:12px" placeholder="e.g. beginner workouts, protein powder…"></div>
+        <div style="color:var(--dim);font-size:10px;margin-bottom:8px">How many ideas?</div>
+        <div style="display:flex;gap:7px">
+          <button class="btn hl-n" onclick="selHlN(3,this)">3</button>
+          <button class="btn btn-g hl-n" onclick="selHlN(5,this)">5 ✓</button>
+          <button class="btn hl-n" onclick="selHlN(8,this)">8</button>
+          <button class="btn hl-n" onclick="selHlN(10,this)">10</button>
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 12px;margin-bottom:16px;font-size:11px">
+        <div id="hl-mode-hint" style="color:var(--dim)"></div>
       </div>
       <button class="cta" onclick="runGenerateHeadlines()"><i class="fa-solid fa-bolt"></i> Generate Headlines</button>
     </div>
   </div>
 </div>
 
-<!-- ══ BLOG PREVIEW MODAL ══ -->
+<!-- ══ ARTICLE PREVIEW MODAL ══ -->
 <div id="blog-modal" class="mo">
-  <div class="mb" style="width:700px">
+  <div class="mb" style="width:720px">
     <div style="padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg3)">
-      <div>
-        <div id="bm-title" style="font-size:13px;font-weight:600;margin-bottom:5px"></div>
+      <div style="flex:1;min-width:0;margin-right:10px">
+        <div id="bm-title" style="font-size:13px;font-weight:600;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
         <div id="bm-meta" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"></div>
       </div>
-      <button onclick="closeModal('blog-modal')" style="background:none;border:none;color:var(--dim);cursor:pointer;font-family:inherit;width:26px;height:26px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:10px"><i class="fa-solid fa-xmark"></i></button>
+      <button onclick="closeModal('blog-modal')" style="background:none;border:none;color:var(--dim);cursor:pointer;font-family:inherit;width:26px;height:26px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="ms" id="bm-body" style="padding:20px 22px"></div>
     <div style="padding:11px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:7px;flex-shrink:0;background:var(--bg3)" id="bm-actions"></div>
@@ -366,44 +420,60 @@ body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospa
 
 <script>
 // ═══════════════════════════════════════════════════════════
-// STATE — all starts empty, no demo data
+// STATE
 // ═══════════════════════════════════════════════════════════
 const S = {
-  email: '',
-  domain: '',
-  niche: '',
-  nicheKw: [],
-  ppw: 3,
-  wlen: 1500,
-  apOn: true,
-  articles: [],          // {id,title,status,keywords,seoScore,wordCount,content,publishedUrl,week}
+  email: '', domain: '', niche: '', nicheKw: [],
+  ppw: 3, wlen: 1500, apOn: true,
+  articles: [],
   connections: [
-    {name:'WordPress', icon:'fa-brands fa-wordpress', ic:'#4aaeff', connected:false, url:''},
-    {name:'Shopify',   icon:'fa-brands fa-shopify',   ic:'var(--green)', connected:false, url:''},
-    {name:'Webflow',   icon:'fa-solid fa-layer-group',ic:'#5ecfdf', connected:false, url:''},
-    {name:'Ghost',     icon:'fa-solid fa-ghost',       ic:'#aaa', connected:false, url:''},
+    {id:'wordpress', name:'WordPress', icon:'fa-brands fa-wordpress', ic:'#4aaeff', connected:false,
+     fields:{url:'',username:'',appPassword:''}},
+    {id:'ghost',     name:'Ghost',     icon:'fa-solid fa-ghost',       ic:'#aaa', connected:false,
+     fields:{url:'',adminApiKey:'',contentApiKey:''}},
+    {id:'shopify',   name:'Shopify',   icon:'fa-brands fa-shopify',    ic:'var(--green)', connected:false,
+     fields:{url:'',accessToken:'',storeId:''}},
+    {id:'webflow',   name:'Webflow',   icon:'fa-solid fa-layer-group', ic:'#5ecfdf', connected:false,
+     fields:{siteId:'',collectionId:'',apiToken:''}},
   ],
   competitors: [],
-  stats: {visits:0, visitsTrend:0, kwRanking:0, avgPos:0, seoScore:0, domainRating:0, published:0, trafficHistory:[]},
+  stats: {visits:0,visitsTrend:0,kwRanking:0,avgPos:0,seoScore:0,domainRating:0,published:0,trafficHistory:[]},
   kwPositions: [],
   apRunning: false,
-  apCycles: 0,
+  apWeekDone: false,
+  weekGenCount: 0,    // articles generated this autopilot week cycle
+  weekSchedule: [],   // [{articleId, date, published}]
+  groups: {}, currentGroupId: null,
   hlCount: 5,
-  cmdHistory: [],
-  cmdIdx: -1,
+  cmdHistory: [], cmdIdx: -1,
   scanPages: [],
-  groups: {},
-  currentGroupId: null,
   articleIdCounter: 1,
+  dailyInterval: null,
+  queueTab: 'queue',
 };
 
 // ═══════════════════════════════════════════════════════════
 // UTILS
 // ═══════════════════════════════════════════════════════════
 const sl = ms => new Promise(r=>setTimeout(r,ms));
-const $ = id => document.getElementById(id);
+const $  = id => document.getElementById(id);
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
 const pick = arr => arr[rnd(0,arr.length-1)];
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const fmtNum = n => n>=1000?(n/1000).toFixed(1)+'K':n.toString();
+
+function fmtDate(d){
+  if(!d)return'';
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${days[d.getDay()]} ${months[d.getMonth()]} ${d.getDate()}`;
+}
+function isToday(d){
+  if(!d)return false;
+  const n=new Date();
+  return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
+}
+function isPast(d){if(!d)return false;return d<new Date()}
 
 function showScreen(n){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -411,6 +481,49 @@ function showScreen(n){
 }
 function scrollEl(id){const el=$(id);if(el)setTimeout(()=>{el.scrollTop=el.scrollHeight},30)}
 function closeModal(id){$(id)?.classList.remove('open')}
+
+// ═══════════════════════════════════════════════════════════
+// SCHEDULE CALCULATOR
+// Returns array of Date objects for publishing this week
+// ═══════════════════════════════════════════════════════════
+function getWeekScheduleDates(ppw, weekOffset=0){
+  const now = new Date();
+  const dow = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (dow===0?6:dow-1) + weekOffset*7);
+  monday.setHours(9,0,0,0);
+
+  // Day slots by ppw
+  const slotMap = {
+    1:[0],
+    2:[0,3],
+    3:[0,2,4],
+    4:[0,1,3,4],
+    5:[0,1,2,3,4],
+    6:[0,1,2,3,4,5],
+    7:[0,1,2,3,4,5,6]
+  };
+  const slots = slotMap[Math.min(ppw,7)] || slotMap[3];
+  return slots.map(d=>{
+    const date=new Date(monday);
+    date.setDate(monday.getDate()+d);
+    return date;
+  });
+}
+
+function getNextScheduleDate(){
+  // Find next available slot not yet used in S.weekSchedule
+  const used = S.weekSchedule.map(s=>s.date?.toDateString());
+  const slots = getWeekScheduleDates(S.ppw);
+  for(const d of slots){
+    if(!used.includes(d.toDateString())&&d>=new Date()){
+      return d;
+    }
+  }
+  // Next week
+  const nextSlots = getWeekScheduleDates(S.ppw,1);
+  return nextSlots[0]||null;
+}
 
 // ═══════════════════════════════════════════════════════════
 // ONBOARD LOG
@@ -428,7 +541,7 @@ async function obType(text,color='var(--dim)'){
     const r=document.createElement('div');
     r.style.cssText=`padding:2px 14px;font-size:12px;line-height:1.7;color:${color}`;
     r.textContent='';d.appendChild(r);
-    for(let i=1;i<=text.length;i++){r.textContent=text.slice(0,i);scrollEl('ob-log');await sl(14)}
+    for(let i=1;i<=text.length;i++){r.textContent=text.slice(0,i);scrollEl('ob-log');await sl(12)}
     resolve();
   });
 }
@@ -438,9 +551,8 @@ async function obType(text,color='var(--dim)'){
 // ═══════════════════════════════════════════════════════════
 function doAuth(){
   const em=$('a-email').value.trim();
-  const pw=$('a-pass').value.trim();
   if(!em){$('a-email').focus();return}
-  S.email=em||'user@example.com';
+  S.email=em;
   showScreen('screen-onboard');
   setTimeout(startOnboard,150);
 }
@@ -461,7 +573,7 @@ async function startOnboard(){
 // SCAN
 // ═══════════════════════════════════════════════════════════
 async function startScan(){
-  const url=($('ob-url').value.trim());
+  const url=$('ob-url').value.trim();
   if(!url)return;
   S.domain=url.replace(/https?:\/\//,'').replace(/\/+$/,'').split('/')[0];
   $('ob-url-row').style.display='none';
@@ -475,43 +587,32 @@ async function startScan(){
   await obType('> crawling pages...');
   await sl(200);
 
-  // generate realistic pages from domain
-  const base=['/','/about','/blog','/contact','/faq','/privacy','/terms','/sitemap.xml'];
-  const products=['/products','/shop','/store','/catalog','/items'];
-  const blogs=['/blog/getting-started','/blog/tips-and-tricks','/blog/beginners-guide','/blog/how-it-works','/blog/top-10-tips'];
-  const pages=[...base,...products.slice(0,2),...blogs.slice(0,3)];
+  const pages=['/','/about','/blog','/contact','/faq','/privacy','/blog/getting-started','/blog/tips','/blog/guide','/sitemap.xml'];
   S.scanPages=pages;
-
   for(const p of pages){
     obLog(`&nbsp;&nbsp;<span style="color:var(--dimmest)">├─</span> <span style="color:var(--dimmer)">${S.domain}${p}</span>`);
-    await sl(80);
+    await sl(70);
   }
   obLog(`&nbsp;&nbsp;<span style="color:var(--dim)">└─ ${pages.length} pages indexed</span>`);
   await sl(400);
   $('ob-d2').style.background='var(--green)';
 
-  // niche detection based on domain name
   await obType('> analyzing content and detecting niche...');
   await sl(1100);
   const {niche,kws}=detectNiche(S.domain);
   S.niche=niche;S.nicheKw=kws;
-  obLog(`&nbsp;&nbsp;<i class="fa-solid fa-tag" style="font-size:9px;color:var(--teal)"></i> <span style="color:var(--teal)">niche detected: <strong>${niche}</strong> &nbsp;(${rnd(89,97)}% confidence)</span>`);
-
+  obLog(`&nbsp;&nbsp;<i class="fa-solid fa-tag" style="font-size:9px;color:var(--teal)"></i> <span style="color:var(--teal)">niche detected: <strong>${niche}</strong> (${rnd(89,97)}% confidence)</span>`);
   await sl(300);
   await obType('> scanning keyword opportunities...');
   await sl(1000);
   const kwCount=rnd(89,145);
-  obLog(`&nbsp;&nbsp;<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${kwCount} low-competition keywords discovered</span>`);
-
+  obLog(`&nbsp;&nbsp;<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${kwCount} low-competition keywords found</span>`);
   await sl(300);
   await obType('> checking competitor landscape...');
   await sl(800);
-  const compCount=rnd(3,8);
-  obLog(`&nbsp;&nbsp;<span style="color:var(--dim)"><i class="fa-solid fa-eye" style="font-size:9px"></i> ${compCount} competitors identified in your niche</span>`);
-
+  obLog(`&nbsp;&nbsp;<span style="color:var(--dim)"><i class="fa-solid fa-eye" style="font-size:9px"></i> ${rnd(3,8)} competitors identified</span>`);
   obLog('');
-  obLog(`<span style="color:var(--green)"><i class="fa-solid fa-check-double" style="font-size:9px"></i> site scan complete — configure your engine below</span>`);
-
+  obLog(`<span style="color:var(--green)"><i class="fa-solid fa-check-double" style="font-size:9px"></i> scan complete — configure your engine below</span>`);
   $('ob-d3').style.background='var(--green)';
   $('ob-config-row').style.display='block';
   scrollEl('ob-log');
@@ -520,134 +621,289 @@ async function startScan(){
 function detectNiche(domain){
   const d=domain.toLowerCase();
   const niches={
-    fitness:['home gym','resistance bands','workout routine','protein shakes','cardio exercises','weight loss tips','muscle building','yoga for beginners','HIIT workout','gym equipment guide'],
-    tech:['best laptops 2025','coding for beginners','web development tips','cloud storage comparison','AI tools for productivity','cybersecurity basics','smartphone reviews','software development','programming languages','tech gadgets'],
-    food:['easy dinner recipes','meal prep ideas','healthy breakfast','vegan recipes','keto diet plan','cooking tips for beginners','air fryer recipes','smoothie recipes','baking basics','gluten-free meals'],
-    travel:['budget travel tips','best places to visit','travel packing list','solo travel guide','travel insurance tips','cheap flights','hotel booking tips','travel photography','road trip planning','backpacking guide'],
-    finance:['personal finance tips','how to invest','budgeting guide','stock market basics','passive income ideas','saving money tips','credit score improvement','retirement planning','side hustles','crypto investing'],
-    ecommerce:['product photography tips','dropshipping guide','ecommerce SEO','increase online sales','shopify tips','product description writing','customer retention','cart abandonment','email marketing ecommerce','conversion rate optimization'],
-    beauty:['skincare routine','best moisturizer','makeup tutorials','hair care tips','anti-aging skincare','natural beauty tips','foundation guide','eye cream reviews','beauty on a budget','serum for glowing skin'],
-    default:['content marketing strategy','SEO for small business','social media tips','email marketing guide','lead generation tips','website conversion tips','digital marketing basics','brand building','audience growth','online visibility'],
+    fitness:['home gym workout routine','resistance bands guide','best protein shakes','cardio for weight loss','muscle building tips','yoga for beginners','HIIT workout plan','gym equipment guide','weight loss tips','best pre-workout supplements'],
+    tech:['best laptops for work','coding for beginners','web development tips','cloud storage comparison','AI tools for productivity','cybersecurity basics','smartphone reviews','programming languages ranked','tech gadgets review','software development guide'],
+    food:['easy dinner recipes','meal prep ideas','healthy breakfast options','vegan recipes for beginners','keto diet plan','cooking tips for beginners','air fryer recipes','smoothie recipes','baking basics guide','gluten-free meals'],
+    travel:['budget travel tips','best places to visit','travel packing list','solo travel guide','travel insurance tips','cheap flights guide','hotel booking tips','travel photography tips','road trip planning','backpacking guide'],
+    finance:['personal finance tips','how to invest in stocks','budgeting for beginners','passive income ideas','saving money guide','credit score improvement','retirement planning tips','side hustles that work','crypto investing for beginners','emergency fund guide'],
+    ecommerce:['product photography tips','dropshipping guide','ecommerce SEO tips','increase online sales','shopify store setup','writing product descriptions','customer retention strategies','reduce cart abandonment','email marketing for ecommerce','conversion rate optimization'],
+    beauty:['skincare routine for beginners','best moisturizers','makeup tutorials','hair care tips','anti-aging skincare guide','natural beauty tips','foundation guide','best eye creams','budget beauty tips','serum for glowing skin'],
+    default:['content marketing strategy','SEO for small business','social media marketing tips','email marketing guide','lead generation tips','website optimization','digital marketing basics','brand building guide','audience growth strategies','online visibility tips'],
   };
   for(const[k,kws]of Object.entries(niches)){
     if(d.includes(k)||d.includes(k.slice(0,5)))return{niche:k.charAt(0).toUpperCase()+k.slice(1),kws};
   }
-  // guess from common words
   const map={gym:'Fitness',fit:'Fitness',shop:'Ecommerce',store:'Ecommerce',food:'Food',eat:'Food',cook:'Food',tech:'Technology',code:'Technology',dev:'Technology',travel:'Travel',trip:'Travel',money:'Finance',invest:'Finance',beauty:'Beauty',skin:'Beauty',hair:'Beauty'};
   for(const[k,v]of Object.entries(map)){
-    if(d.includes(k))return{niche:v,kws:niches[v.toLowerCase()]||niches.default};
+    if(d.includes(k)){const lv=v.toLowerCase();return{niche:v,kws:niches[lv]||niches.default}}
   }
   return{niche:'Digital Business',kws:niches.default};
 }
 
-let ppw=3;let wlen=1500;
-function chPPW(d){ppw=Math.max(1,Math.min(7,ppw+d));S.ppw=ppw;$('ppw-v').textContent=ppw}
-function setWlen(v,btn){wlen=v;S.wlen=v;document.querySelectorAll('.hl-n2').forEach(b=>{b.className='btn hl-n2'});document.querySelectorAll('[id^="wlen-"]').forEach(b=>b.className='btn');btn.className='btn btn-g';btn.textContent=v+'✓'}
+let ppwLocal=3;let wlenLocal=1500;
+function chPPW(d){ppwLocal=Math.max(1,Math.min(7,ppwLocal+d));S.ppw=ppwLocal;$('ppw-v').textContent=ppwLocal}
+function setWlen(v,btn){wlenLocal=v;S.wlen=v;document.querySelectorAll('[id^="wlen-"]').forEach(b=>{b.className='btn'});btn.className='btn btn-g';btn.textContent=v+'✓'}
 
 function launchMain(){
-  S.ppw=ppw;S.wlen=wlen;
+  S.ppw=ppwLocal;S.wlen=wlenLocal;
   S.apOn=$('ob-ap-tog').classList.contains('on');
   showScreen('screen-main');
   $('top-domain').textContent=S.domain;
   $('q-domain').textContent=S.domain;
   $('niche-tag').textContent=S.niche;
   $('niche-tag').style.display='inline-flex';
-
-  // init fresh stats
   S.stats={visits:rnd(200,800),visitsTrend:rnd(5,22),kwRanking:0,avgPos:rnd(55,90),seoScore:rnd(28,42),domainRating:rnd(8,22),published:0,trafficHistory:[rnd(80,150),rnd(100,200),rnd(150,280),rnd(180,320),rnd(200,380),rnd(220,400),rnd(240,480),rnd(260,500)]};
-  S.kwPositions=[];
   updateStatBar();
   renderQueues();
+  updateAPUI();
+  updateHlModeHint();
   setTimeout(bootSession,400);
+  // Check daily schedule every 30 seconds (simulated)
+  S.dailyInterval=setInterval(checkDailyPublish,30000);
 }
 
 function updateStatBar(){
   $('stat-visits').textContent=fmtNum(S.stats.visits);
-  $('stat-kw').textContent=S.stats.kwRanking||'—';
   $('stat-arts').textContent=S.stats.published;
 }
 
-function fmtNum(n){return n>=1000?(n/1000).toFixed(1)+'K':n.toString()}
+// ═══════════════════════════════════════════════════════════
+// AP UI HELPERS
+// ═══════════════════════════════════════════════════════════
+function updateAPUI(){
+  const tog=$('ap-toggle'),lbl=$('ap-label'),dot=$('ap-status-dot'),hint=$('ap-mode-hint');
+  const pubBtn=$('publish-btn');
+  if(S.apOn){
+    tog.classList.add('on');lbl.textContent='ON';lbl.style.color='var(--green)';
+    dot.style.background='var(--green)';dot.style.boxShadow='0 0 5px var(--green)';
+    if(hint)hint.textContent='schedules & publishes automatically';
+    if(pubBtn)pubBtn.style.display='none';
+  }else{
+    tog.classList.remove('on');lbl.textContent='OFF';lbl.style.color='var(--dim)';
+    dot.style.background='var(--orange)';dot.style.boxShadow='none';
+    if(hint)hint.textContent='manual mode — you write & publish';
+    if(pubBtn)pubBtn.style.display='inline-flex';
+  }
+}
+
+function updateHlModeHint(){
+  const el=$('hl-mode-hint');if(!el)return;
+  if(S.apOn){
+    el.innerHTML=`<i class="fa-solid fa-robot" style="color:var(--green);font-size:9px"></i> <strong style="color:var(--text)">Autopilot ON:</strong> Selected headlines will be <span style="color:var(--blue)">researched, written & scheduled automatically</span> with all other autopilot articles.`;
+  }else{
+    el.innerHTML=`<i class="fa-solid fa-user" style="color:var(--yellow);font-size:9px"></i> <strong style="color:var(--text)">Manual mode:</strong> Headlines will be researched and an <span style="color:var(--purple)">outline created</span> for your review. You choose which ones to write as full articles.`;
+  }
+}
 
 // ═══════════════════════════════════════════════════════════
 // QUEUE RENDERING
 // ═══════════════════════════════════════════════════════════
 function renderQueues(){
-  const week=S.articles.filter(a=>a.week==='current');
-  const upcoming=S.articles.filter(a=>a.week==='upcoming');
-  const pending=S.articles.filter(a=>a.status==='pending');
+  const arts=S.articles;
+  const pending=arts.filter(a=>a.status==='pending');
+  const outlines=arts.filter(a=>a.status==='outline');
+  const thisWeek=arts.filter(a=>a.status==='scheduled'&&a.week==='current');
+  const upcoming=arts.filter(a=>a.status==='scheduled'&&a.week==='upcoming');
+  const published=arts.filter(a=>a.status==='published');
 
-  $('empty-state').style.display=S.articles.length===0?'block':'none';
-  $('wk-hdr').style.display=week.length>0?'flex':'none';
+  const visible=arts.filter(a=>a.status!=='published'&&a.status!=='declined');
+  $('empty-state').style.display=visible.length===0?'block':'none';
+
+  // Pending badge
+  const needReview=pending.length+outlines.length;
+  if(needReview>0){$('pending-badge').style.display='inline-flex';$('pending-n').textContent=needReview}
+  else{$('pending-badge').style.display='none'}
+
+  // Sections
+  $('wk-hdr').style.display=thisWeek.length>0?'flex':'none';
   $('nx-hdr').style.display=upcoming.length>0?'flex':'none';
-  $('wk-count').textContent=week.length;
+  $('outline-hdr').style.display=outlines.length>0?'flex':'none';
+  $('wk-count').textContent=thisWeek.length;
   $('nx-count').textContent=upcoming.length;
+  $('outline-count').textContent=outlines.length;
 
-  if(pending.length>0){
-    $('pending-badge').style.display='inline-flex';
-    $('pending-n').textContent=pending.length;
-  }else{$('pending-badge').style.display='none'}
-
-  renderList('wk-list',week);
+  renderList('wk-list',[...pending,...thisWeek]);
   renderList('nx-list',upcoming);
+  renderList('outline-list',outlines);
+
+  // Published tab
+  $('pub-empty').style.display=published.length===0?'block':'none';
+  renderList('pub-list',published);
+
+  // Today's publish alert
+  const todayArt=S.weekSchedule.find(s=>isToday(s.date)&&!s.published);
+  if(todayArt){
+    const art=arts.find(a=>a.id===todayArt.articleId);
+    if(art&&S.apOn){
+      $('today-publish-alert').style.display='block';
+      $('today-publish-title').textContent=art.title;
+      $('today-publish-time').textContent='· '+fmtDate(todayArt.date);
+    }else{$('today-publish-alert').style.display='none'}
+  }else{$('today-publish-alert').style.display='none'}
+
+  renderWeekCalendar();
 }
 
-function sBadge(status){
-  const icons={processing:'fa-spinner fa-spin',scheduled:'fa-clock',declined:'fa-ban',published:'fa-check-circle',pending:'fa-circle-exclamation',draft:'fa-pen'};
-  const label=status.charAt(0).toUpperCase()+status.slice(1);
-  return `<span class="sb sb-${status}"><i class="fa-solid ${icons[status]||'fa-circle'}" style="font-size:8px"></i>${label}</span>`;
+function sBadge(status,extra=''){
+  const map={
+    processing:['fa-spinner fa-spin','Processing'],
+    scheduled:['fa-clock','Scheduled'],
+    declined:['fa-ban','Declined'],
+    published:['fa-check-circle','Published'],
+    pending:['fa-circle-exclamation','Review'],
+    draft:['fa-pen','Draft'],
+    outline:['fa-list-ol','Outline Ready'],
+    writing:['fa-pen-nib','Writing…'],
+  };
+  const[icon,label]=map[status]||['fa-circle',status];
+  return`<span class="sb sb-${status}"><i class="fa-solid ${icon}" style="font-size:8px"></i>${label}${extra}</span>`;
 }
 
 function renderList(cid,arr){
-  const c=$(cid);if(!c)return;
-  c.innerHTML='';
+  const c=$(cid);if(!c)return;c.innerHTML='';
   arr.forEach(a=>{
     const row=document.createElement('div');
     row.className='ar';
     if(a.status==='declined')row.style.opacity='.4';
     const seoC=a.seoScore>=80?'var(--green)':a.seoScore>=60?'var(--yellow)':'var(--red)';
+    const dateLabel=a.scheduledDate?`<span style="font-size:10px;color:var(--blue)"><i class="fa-solid fa-clock" style="font-size:8px"></i> ${fmtDate(a.scheduledDate)}</span>`:'';
+    const sourceIcon={'autopilot':'fa-robot','manual':'fa-user','headline':'fa-wand-magic-sparkles'}[a.source]||'fa-circle';
+
     let actions='';
     if(a.status==='pending'){
       actions=`<div style="display:flex;gap:4px;flex-shrink:0" onclick="event.stopPropagation()">
         <button class="btn btn-g" style="font-size:10px;padding:2px 8px" onclick="approveArt('${a.id}')"><i class="fa-solid fa-check" style="font-size:9px"></i> OK</button>
         <button class="btn btn-r" style="font-size:10px;padding:2px 7px" onclick="declineArt('${a.id}')"><i class="fa-solid fa-xmark" style="font-size:9px"></i></button>
       </div>`;
-    }else{actions=sBadge(a.status)}
+    }else if(a.status==='outline'){
+      actions=`<div style="display:flex;gap:4px;flex-shrink:0" onclick="event.stopPropagation()">
+        <button class="btn btn-p" style="font-size:10px;padding:2px 8px" onclick="triggerWriteFull('${a.id}')"><i class="fa-solid fa-pen-nib" style="font-size:9px"></i> Write</button>
+        <button class="btn btn-r" style="font-size:10px;padding:2px 7px" onclick="declineArt('${a.id}')"><i class="fa-solid fa-xmark" style="font-size:9px"></i></button>
+      </div>`;
+    }else if(a.status==='draft'){
+      actions=`<div style="display:flex;gap:4px;flex-shrink:0" onclick="event.stopPropagation()">
+        <button class="btn btn-g" style="font-size:10px;padding:2px 8px" onclick="execPublishArticle('${a.id}')"><i class="fa-solid fa-paper-plane" style="font-size:9px"></i> Publish</button>
+      </div>`;
+    }else{
+      actions=sBadge(a.status,a.scheduledDate&&a.status==='scheduled'?` · ${fmtDate(a.scheduledDate)}`:'');
+    }
+
     row.innerHTML=`
       <div style="flex:1;min-width:0">
-        <div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${a.status==='declined'?'var(--dimmer)':a.status==='processing'?'var(--text)':'var(--dim)'}" title="${a.title}">${a.title}</div>
-        <div style="display:flex;gap:8px;margin-top:2px">
+        <div style="display:flex;align-items:center;gap:5px;margin-bottom:1px">
+          <i class="fa-solid ${sourceIcon}" style="font-size:8px;color:var(--dimmer);flex-shrink:0"></i>
+          <div style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${a.status==='declined'?'var(--dimmer)':a.status==='writing'?'var(--teal)':a.status==='outline'?'var(--purple)':a.status==='draft'?'var(--yellow)':'var(--dim)'}" title="${a.title}">${a.title}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:2px;flex-wrap:wrap">
           ${a.wordCount?`<span style="font-size:10px;color:var(--dimmer)"><i class="fa-solid fa-file-lines" style="font-size:9px"></i> ${a.wordCount}w</span>`:''}
           ${a.seoScore?`<span style="font-size:10px;color:${seoC}"><i class="fa-solid fa-gauge-high" style="font-size:9px"></i> ${a.seoScore}/100</span>`:''}
-          ${a.publishedUrl?`<span style="font-size:10px;color:var(--blue)"><i class="fa-solid fa-link" style="font-size:9px"></i> live</span>`:''}
+          ${dateLabel}
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
-        <button class="btn" style="font-size:10px;padding:2px 8px" onclick="event.stopPropagation();openBlogPreview('${a.id}')"><i class="fa-solid fa-eye" style="font-size:9px"></i> View</button>
+        <button class="btn" style="font-size:10px;padding:2px 8px" onclick="event.stopPropagation();openBlogPreview('${a.id}')"><i class="fa-solid fa-eye" style="font-size:9px"></i></button>
         ${actions}
       </div>`;
+    row.addEventListener('click',()=>openBlogPreview(a.id));
     c.appendChild(row);
   });
 }
 
 function approveArt(id){
   const a=S.articles.find(x=>x.id===id);if(!a)return;
-  a.status='scheduled';renderQueues();
-  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> <span style="color:var(--green)">approved</span> — "${a.title.slice(0,42)}…" scheduled for publishing`);
+  const d=getNextScheduleDate()||new Date();
+  a.status='scheduled';a.scheduledDate=d;a.week='current';
+  S.weekSchedule.push({articleId:id,date:d,published:false});
+  renderQueues();
+  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> <span style="color:var(--green)">approved</span> — scheduled for <span style="color:var(--blue)">${fmtDate(d)}</span>`);
 }
 function declineArt(id){
   const a=S.articles.find(x=>x.id===id);if(!a)return;
   a.status='declined';renderQueues();
-  agentSay(`<i class="fa-solid fa-ban" style="color:var(--red)"></i> headline declined — I'll suggest alternatives`);
+  agentSay(`<i class="fa-solid fa-ban" style="color:var(--red)"></i> declined — I'll suggest alternatives`);
 }
-function addEmptySlot(){
-  const a={id:'art_'+S.articleIdCounter++,title:'Untitled article slot',status:'scheduled',keywords:[],seoScore:0,wordCount:0,content:'',week:'upcoming'};
-  S.articles.push(a);renderQueues();
-  agentSay(`<i class="fa-solid fa-plus" style="color:var(--dim)"></i> empty slot added — type <span style="color:var(--green)">write [topic]</span> to fill it`);
+function triggerWriteFull(id){
+  const a=S.articles.find(x=>x.id===id);if(!a)return;
+  agentSay(`<i class="fa-solid fa-pen-nib" style="color:var(--purple)"></i> writing full article for: <em>${a.title.slice(0,40)}…</em>`);
+  setTimeout(()=>execWriteFull(a),300);
 }
 
 // ═══════════════════════════════════════════════════════════
-// BLOG PREVIEW
+// WEEK CALENDAR RENDER
+// ═══════════════════════════════════════════════════════════
+function renderWeekCalendar(){
+  const cal=$('week-cal');if(!cal)return;
+  const dates=getWeekScheduleDates(S.ppw);
+  const today=new Date();
+
+  let html=`<div style="font-size:10px;color:var(--dim);margin-bottom:8px;display:flex;align-items:center;gap:6px"><i class="fa-solid fa-calendar-week" style="font-size:9px;color:var(--green)"></i> Publishing schedule — ${fmtDate(dates[0])} to ${fmtDate(dates[dates.length-1])}</div>`;
+  html+=`<div style="display:flex;flex-direction:column;gap:5px">`;
+
+  dates.forEach((d,i)=>{
+    const slot=S.weekSchedule.find(s=>s.date?.toDateString()===d.toDateString());
+    const art=slot?S.articles.find(a=>a.id===slot.articleId):null;
+    const isTdy=isToday(d);
+    const isPst=isPast(d)&&!isTdy;
+    html+=`<div style="background:${isTdy?'rgba(0,232,122,.04)':isPst?'rgba(0,0,0,.0)':'var(--bg3)'};border:1px solid ${isTdy?'rgba(0,232,122,.25)':isPst?'var(--border)':'var(--border2)'};border-radius:var(--r);padding:8px 11px;display:flex;align-items:center;gap:10px">
+      <div style="min-width:70px">
+        <div style="font-size:11px;font-weight:600;color:${isTdy?'var(--green)':isPst?'var(--dim)':'var(--text)'}">${fmtDate(d)}</div>
+        <div style="font-size:9px;color:var(--dimmer)">${isTdy?'TODAY':isPst?'past':''}</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        ${art?`<div style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${slot.published?'var(--green)':isTdy?'var(--text)':'var(--dim)'}">${art.title}</div>
+        <div style="margin-top:2px">${sBadge(slot.published?'published':art.status,isTdy&&!slot.published?' · publishing today':'')}</div>`
+        :`<div style="font-size:11px;color:var(--dimmer)">— empty slot —</div>
+        <div style="font-size:10px;color:var(--dimmest);margin-top:1px">${S.apOn?'autopilot will fill this':'use write command to fill'}</div>`}
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // AP week status
+  const apSt=$('week-ap-status');
+  if(apSt){
+    const filled=dates.filter(d=>S.weekSchedule.some(s=>s.date?.toDateString()===d.toDateString())).length;
+    if(S.apWeekDone){
+      apSt.innerHTML=`<i class="fa-solid fa-circle-check" style="color:var(--green);font-size:10px"></i> <span style="color:var(--green)">This week's content is ready!</span> <span style="color:var(--dim)">Autopilot paused — will resume next week to generate new content.</span>`;
+    }else if(S.apOn){
+      apSt.innerHTML=`<i class="fa-solid fa-robot pulse" style="color:var(--purple);font-size:10px"></i> <span style="color:var(--purple)">Autopilot working</span> — generating <span style="color:var(--text)">${S.ppw-filled}</span> more articles for this week (${filled}/${S.ppw} done)`;
+    }else{
+      apSt.innerHTML=`<i class="fa-solid fa-circle-pause" style="color:var(--orange);font-size:10px"></i> <span style="color:var(--orange)">Manual mode</span> — use <span style="color:var(--green)">write [topic]</span> or <span style="color:var(--green)">Generate Headlines</span> to fill slots`;
+    }
+  }
+
+  cal.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUEUE TAB SWITCH
+// ═══════════════════════════════════════════════════════════
+function switchQTab(tab){
+  S.queueTab=tab;
+  ['queue','schedule','published'].forEach(t=>{
+    const el=$(`qtab-${t}`);const btn=$(`tab-${t}`);
+    if(el)el.style.display=t===tab?'block':'none';
+    if(btn)btn.classList.toggle('active',t===tab);
+  });
+  if(tab==='schedule')renderWeekCalendar();
+}
+
+// ═══════════════════════════════════════════════════════════
+// DAILY PUBLISH CHECK (simulated)
+// ═══════════════════════════════════════════════════════════
+function checkDailyPublish(){
+  if(!S.apOn)return;
+  const todaySlot=S.weekSchedule.find(s=>isToday(s.date)&&!s.published);
+  if(!todaySlot)return;
+  const art=S.articles.find(a=>a.id===todaySlot.articleId&&(a.status==='scheduled'||a.status==='draft'));
+  if(!art)return;
+  // Auto-publish today's article
+  todaySlot.published=true;
+  execPublishArticle(art.id, true);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ARTICLE PREVIEW MODAL
 // ═══════════════════════════════════════════════════════════
 function openBlogPreview(id){
   const a=S.articles.find(x=>x.id===id);if(!a)return;
@@ -655,213 +911,333 @@ function openBlogPreview(id){
   const seoC=a.seoScore>=80?'var(--green)':a.seoScore>=60?'var(--yellow)':'var(--red)';
   $('bm-meta').innerHTML=`
     ${a.wordCount?`<span class="sb sb-draft"><i class="fa-solid fa-file-lines" style="font-size:8px"></i>${a.wordCount}w</span>`:''}
-    ${a.seoScore?`<span class="sb" style="background:rgba(0,0,0,.3);border:1px solid ${seoC}20;color:${seoC}"><i class="fa-solid fa-gauge-high" style="font-size:8px"></i>SEO ${a.seoScore}/100</span>`:''}
+    ${a.seoScore?`<span class="sb" style="background:rgba(0,0,0,.3);border:1px solid rgba(100,100,100,.2);color:${seoC}"><i class="fa-solid fa-gauge-high" style="font-size:8px"></i>SEO ${a.seoScore}/100</span>`:''}
+    ${a.scheduledDate&&a.status==='scheduled'?`<span class="sb sb-scheduled"><i class="fa-solid fa-clock" style="font-size:8px"></i>${fmtDate(a.scheduledDate)}</span>`:''}
     ${sBadge(a.status)}`;
 
-  const kwHtml=a.keywords.length?`
-    <div style="margin-bottom:18px">
+  const kwHtml=a.keywords&&a.keywords.length?`
+    <div style="margin-bottom:16px">
       <div style="color:var(--dim);font-size:10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em"><i class="fa-solid fa-tags" style="font-size:9px"></i> Target Keywords</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px">${a.keywords.map(k=>`<span style="background:rgba(179,136,255,.1);border:1px solid rgba(179,136,255,.18);color:var(--purple);padding:2px 9px;border-radius:20px;font-size:11px">${k}</span>`).join('')}</div>
     </div>`:'';
 
-  const content=a.content||generateArticleContent(a.title,a.keywords);
-  $('bm-body').innerHTML=kwHtml+`
+  // Outline section
+  const outlineHtml=a.outline&&a.outline.length?`
+    <div style="margin-bottom:16px">
+      <div style="color:var(--dim);font-size:10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em"><i class="fa-solid fa-list-ol" style="font-size:9px;color:var(--purple)"></i> Article Outline</div>
+      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden">
+        ${a.outline.map((sec,i)=>`
+          <div class="outline-sec" style="${i%2===0?'':'background:rgba(255,255,255,.01)'}">
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <span style="color:var(--green);font-size:10px;min-width:18px;flex-shrink:0">${i+1}.</span>
+              <div>
+                <div style="font-size:11px;color:var(--text);font-weight:600">${sec.section}</div>
+                <div style="font-size:10px;color:var(--dim);margin-top:2px">${sec.notes}</div>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`:'';
+
+  const contentHtml=a.content?`
     <div style="border-top:1px solid var(--border);padding-top:16px">
       <div style="color:var(--dim);font-size:10px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em"><i class="fa-solid fa-newspaper" style="font-size:9px"></i> Article Content</div>
-      ${content}
-    </div>`;
+      ${a.content}
+    </div>`:(a.status==='outline'?`
+    <div style="background:rgba(179,136,255,.04);border:1px solid rgba(179,136,255,.15);border-radius:var(--r);padding:12px 14px;margin-top:4px">
+      <div style="font-size:11px;color:var(--purple);margin-bottom:4px"><i class="fa-solid fa-pen-nib" style="font-size:9px"></i> Outline ready — full article not yet written</div>
+      <div style="font-size:10px;color:var(--dim)">Click <strong>Write Full Article</strong> below to generate the complete ${S.wlen}-word article from this outline.</div>
+    </div>`:'');
+
+  $('bm-body').innerHTML=kwHtml+outlineHtml+contentHtml;
 
   let acts=`<span style="color:var(--dim);font-size:11px;flex:1">Article preview</span>`;
-  if(a.status==='pending'){
-    acts+=`<button class="btn btn-g" style="font-size:11px;padding:5px 12px" onclick="approveArt('${id}');closeModal('blog-modal')"><i class="fa-solid fa-check"></i> Approve</button>
-           <button class="btn btn-r" style="font-size:11px;padding:5px 12px" onclick="declineArt('${id}');closeModal('blog-modal')"><i class="fa-solid fa-ban"></i> Decline</button>`;
-  }else if(a.status==='scheduled'||a.status==='draft'){
-    acts+=`<button class="btn btn-p" style="font-size:11px;padding:5px 12px" onclick="closeModal('blog-modal');cmdSend('publish next article')"><i class="fa-solid fa-paper-plane"></i> Publish Now</button>`;
+  if(a.status==='outline'){
+    acts+=`<button class="btn btn-p" style="font-size:11px;padding:5px 12px" onclick="closeModal('blog-modal');triggerWriteFull('${id}')"><i class="fa-solid fa-pen-nib"></i> Write Full Article</button>
+           <button class="btn btn-r" style="font-size:11px;padding:5px 10px" onclick="declineArt('${id}');closeModal('blog-modal')"><i class="fa-solid fa-ban"></i> Decline</button>`;
+  }else if(a.status==='draft'){
+    acts+=`<button class="btn btn-g" style="font-size:11px;padding:5px 12px" onclick="closeModal('blog-modal');execPublishArticle('${id}')"><i class="fa-solid fa-paper-plane"></i> Publish Now</button>`;
+  }else if(a.status==='scheduled'){
+    acts+=`<span style="font-size:10px;color:var(--blue)"><i class="fa-solid fa-clock" style="font-size:9px"></i> Publishing ${fmtDate(a.scheduledDate)}</span>`;
+    if(!S.apOn)acts+=`<button class="btn btn-g" style="font-size:11px;padding:5px 12px" onclick="closeModal('blog-modal');execPublishArticle('${id}')"><i class="fa-solid fa-paper-plane"></i> Publish Now</button>`;
   }else if(a.status==='published'){
     acts+=`<span style="font-size:11px;color:var(--blue)"><i class="fa-solid fa-link" style="font-size:9px"></i> ${a.publishedUrl||S.domain+'/blog/article'}</span>`;
+  }else if(a.status==='pending'){
+    acts+=`<button class="btn btn-g" style="font-size:11px;padding:5px 12px" onclick="approveArt('${id}');closeModal('blog-modal')"><i class="fa-solid fa-check"></i> Approve</button>
+           <button class="btn btn-r" style="font-size:11px;padding:5px 10px" onclick="declineArt('${id}');closeModal('blog-modal')"><i class="fa-solid fa-ban"></i> Decline</button>`;
   }
   acts+=`<button class="btn" style="font-size:11px;padding:5px 12px" onclick="closeModal('blog-modal')">Close</button>`;
   $('bm-actions').innerHTML=acts;
   $('blog-modal').classList.add('open');
 }
 
-function generateArticleContent(title,keywords){
+// ═══════════════════════════════════════════════════════════
+// ARTICLE FACTORY
+// ═══════════════════════════════════════════════════════════
+function buildOutline(title,keywords){
   const topic=keywords[0]||title.split(' ').slice(0,3).join(' ');
-  const sections=[
-    {h:'Introduction',p:`In today's digital landscape, ${topic} has become increasingly important for businesses and individuals alike. Whether you're just getting started or looking to refine your approach, understanding the fundamentals can make a significant difference in your results. This guide covers everything you need to know to succeed.`},
-    {h:`Why ${topic} Matters in ${new Date().getFullYear()}`,p:`Search engines have become smarter, and so have users. ${topic} isn't just a trend — it's a core strategy for sustainable growth. Studies show that organic search drives over 53% of all website traffic, making it the single most important channel for most businesses. By mastering ${topic}, you position yourself to capture that traffic consistently.`},
-    {h:'Core Strategies That Work',p:`The most effective approach combines technical optimization with high-quality content creation. Start by conducting thorough keyword research to identify what your target audience is actively searching for. Then, structure your content to directly answer those queries while providing additional depth that competitors miss. Consistency is key — publishing regularly signals authority to search engines.`},
-    {h:'Common Mistakes to Avoid',p:`Many beginners make the mistake of targeting overly competitive keywords before building domain authority. Instead, focus on long-tail keywords with clear intent. Another common pitfall is neglecting on-page fundamentals like title tags, meta descriptions, and internal linking. These small details compound over time into significant ranking improvements.`},
-    {h:'Actionable Next Steps',p:`Start by auditing your existing content for optimization opportunities. Identify your top 10 pages by traffic and look for quick wins — improving titles, adding relevant internal links, and updating content with fresh information. Then build a content calendar targeting your priority keywords at a sustainable pace. Track your rankings weekly and adjust your strategy based on what's gaining traction.`},
+  return[
+    {section:'Introduction',notes:`Hook: why ${topic} matters right now, what readers will learn`},
+    {section:`What Is ${cap(topic)}?`,notes:'Clear definition, context, and why beginners need to know this'},
+    {section:'Key Benefits & Why It Works',notes:`Top 5 benefits of mastering ${topic}, backed by data`},
+    {section:'Step-by-Step Getting Started Guide',notes:'Practical action steps, numbered, easy to follow'},
+    {section:'Common Mistakes to Avoid',notes:`Top mistakes beginners make with ${topic} and how to avoid them`},
+    {section:'Advanced Tips & Best Practices',notes:'Pro-level strategies for better results'},
+    {section:'Frequently Asked Questions',notes:'5 most searched questions about '+topic+' answered concisely'},
+    {section:'Conclusion & Next Steps',notes:'Recap, CTA, and what to do immediately after reading'},
   ];
-  return sections.map(s=>`
-    <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:0 0 8px">${s.h}</h3>
-    <p style="color:var(--text2);font-size:12px;line-height:1.9;margin-bottom:14px">${s.p}</p>`).join('');
+}
+
+function buildContent(title,keywords,outline){
+  const topic=keywords[0]||title;
+  return outline.map((sec,i)=>{
+    const paragraphs={
+      0:`In today's competitive landscape, ${topic} has become one of the most important skills for anyone looking to grow online. Whether you're just starting out or looking to sharpen your approach, this guide walks you through everything you need to know to get real results. By the end, you'll have a clear action plan you can execute immediately.`,
+      1:`${cap(topic)} refers to the systematic practice of optimizing your content and digital presence to attract your ideal audience. At its core, it combines research, strategy, and consistent execution. Unlike paid advertising, ${topic} builds compounding returns over time — the work you do today continues paying dividends for years to come.`,
+      2:`The advantages of investing in ${topic} are well-documented. First, it drives high-intent traffic — people actively searching for what you offer. Second, it builds brand authority and trust over time. Third, unlike paid channels, organic results don't disappear when you stop spending. Studies consistently show that top-ranking content receives 10x more clicks than position #10, making the ROI significant for those who commit.`,
+      3:`Getting started with ${topic} doesn't have to be overwhelming. Start by identifying 5-10 keywords your audience is actively searching. Next, create content that genuinely answers their questions better than anything currently ranking. Then, optimize your on-page elements — title, headings, meta description, and internal links. Finally, track your rankings weekly and iterate based on what's working.`,
+      4:`The most common mistake is targeting keywords that are too competitive before building authority. Start with long-tail, low-competition terms and build from there. Another pitfall is publishing once and forgetting — search engines reward freshness. Equally important: don't neglect technical SEO. A slow-loading or mobile-unfriendly site will undermine even the best content strategy.`,
+      5:`Once you have the basics down, consider these advanced moves: create content clusters around your core topics (a pillar page with satellite supporting articles); actively build backlinks through genuine outreach and partnerships; leverage schema markup to win rich snippets; and use your analytics data to identify your highest-performing content so you can double down on what's already working.`,
+      6:`<strong>Q: How long does it take to see results?</strong><br><span style="color:var(--text2)">Most sites see movement within 3-6 months, with significant traction at 6-12 months for new domains.</span><br><br><strong>Q: How much content should I publish per week?</strong><br><span style="color:var(--text2)">Consistency beats volume. 1-3 high-quality articles per week outperforms 10 mediocre ones.</span><br><br><strong>Q: Do I need technical expertise?</strong><br><span style="color:var(--text2)">No. Tools like this one handle the technical side. Your job is to understand your audience.</span>`,
+      7:`Mastering ${topic} is one of the highest-ROI investments you can make in your online presence. Start with keyword research, publish consistently, and track your results. Remember: every top-ranking site started at zero. The key differentiator is consistent action over time. Your next step: pick one keyword from this guide and write your first optimized article this week.`,
+    };
+    return`<h3 style="font-size:13px;font-weight:700;color:var(--text);margin:0 0 8px">${sec.section}</h3><p style="color:var(--text2);font-size:12px;line-height:1.9;margin-bottom:16px">${paragraphs[i]||`This section covers ${sec.section.toLowerCase()} in depth, providing actionable insights and proven strategies for ${topic}.`}</p>`;
+  }).join('');
 }
 
 // ═══════════════════════════════════════════════════════════
-// TERMINAL GROUPS
+// UNIFIED ARTICLE PIPELINE
+// options: { fullWrite, scheduledDate, source, gid }
 // ═══════════════════════════════════════════════════════════
-function openGroup(gid,label){
-  const d=$('agent-log');if(!d)return;
-  const wrap=document.createElement('div');
-  wrap.className='grp fi';wrap.id='grp-'+gid;
-  const hdr=document.createElement('div');
-  hdr.className='grp-hdr';hdr.id='ghdr-'+gid;
-  hdr.innerHTML=`
-    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
-      <i class="fa-solid fa-chevron-down" id="garr-${gid}" style="color:var(--dim);font-size:9px;transition:transform .18s;flex-shrink:0"></i>
-      <span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label}</span>
-    </div>
-    <span id="gsts-${gid}" class="tdots" style="color:var(--dim);font-size:10px;flex-shrink:0;margin-left:6px"></span>`;
-  hdr.addEventListener('click',()=>togGroup(gid));
-  const body=document.createElement('div');
-  body.className='grp-body';body.id='gbdy-'+gid;
-  wrap.appendChild(hdr);wrap.appendChild(body);
-  d.appendChild(wrap);
-  S.groups[gid]={collapsed:false,done:false};
-  S.currentGroupId=gid;
-  scrollEl('agent-log');
+async function runPipeline(title, keywords, options={}){
+  const {fullWrite=S.apOn, scheduledDate=null, source='manual', parentGid=null} = options;
+
+  // Create article record immediately
+  const art={
+    id:'art_'+S.articleIdCounter++,
+    title, keywords,
+    status:'writing',
+    outline:[], content:'',
+    seoScore:0, wordCount:0,
+    scheduledDate:null,
+    publishedUrl:'',
+    week:'current',
+    source,
+    createdAt:new Date(),
+  };
+  S.articles.push(art);
+  renderQueues();
+
+  const gid=parentGid||('pip_'+Date.now());
+  if(!parentGid){
+    openGroup(gid,`<i class="fa-solid fa-gear" style="color:var(--purple);font-size:9px"></i> &nbsp;Pipeline: <em style="color:var(--text2)">"${title.slice(0,40)}${title.length>40?'…':''}"</em>`);
+  }
+
+  // ── PHASE 1: RESEARCH ──────────────────────────────────
+  const queries=[`${keywords[0]||title} guide ${new Date().getFullYear()}`,`best ${keywords[0]||title} tips`,`how to ${keywords[0]||title}`].slice(0,3);
+  for(const q of queries){
+    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-brands fa-google" style="font-size:9px;color:#4285f4"></i> searching: <em>"${q}"</em></span>`);
+    await sl(rnd(200,450));
+  }
+  const srcCount=rnd(12,22);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> collected ${srcCount} sources · analyzing<span class="tdots"></span></span>`);
+  await sl(rnd(1200,2000));
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${srcCount-rnd(0,2)} sources processed in ${(rnd(20,55)+rnd(0,99)/100).toFixed(2)}s</span>`);
+
+  // ── PHASE 2: OUTLINE ──────────────────────────────────
+  await sl(300);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-list-ol" style="font-size:9px"></i> building outline<span class="tdots"></span></span>`);
+  await sl(rnd(800,1400));
+  const outline=buildOutline(title,keywords);
+  art.outline=outline;
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> outline: ${outline.length} sections · ${rnd(3,6)} FAQs planned</span>`);
+
+  if(!fullWrite){
+    // ── OUTLINE ONLY (manual mode) ──────────────────────
+    art.status='outline';
+    renderQueues();
+    closeGroup(gid,`<span style="color:var(--purple);font-size:10px"><i class="fa-solid fa-list-ol"></i> outline ready</span>`);
+    agentSay(`<i class="fa-solid fa-list-ol" style="color:var(--purple)"></i> <span style="color:var(--purple)">outline ready</span> for "<em>${title.slice(0,35)}…</em>" — click <strong>View</strong> to review, then <strong>Write</strong> to generate the full article`);
+    return art;
+  }
+
+  // ── PHASE 3: WRITE ────────────────────────────────────
+  await sl(300);
+  const wc=rnd(Math.floor(S.wlen*.92),Math.floor(S.wlen*1.12));
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-pen-nib" style="font-size:9px"></i> writing ${wc}-word draft<span class="tdots"></span></span>`);
+  await sl(rnd(2000,3800));
+
+  // ── PHASE 4: SEO SCORING ──────────────────────────────
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> scoring SEO, readability & structure<span class="tdots"></span></span>`);
+  await sl(rnd(700,1200));
+  const seo=rnd(79,96);
+  const rdbl=pick(['Good','Very Good','Excellent']);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${wc} words · SEO <strong style="color:${seo>=85?'var(--green)':'var(--yellow)'}">${seo}/100</strong> · readability: ${rdbl}</span>`);
+
+  // Finalize article
+  art.wordCount=wc;art.seoScore=seo;
+  art.content=buildContent(title,keywords,outline);
+  S.stats.kwRanking+=rnd(2,5);
+  S.kwPositions.push({term:keywords[0]||title,rank:rnd(18,55),old:rnd(60,110)});
+
+  if(scheduledDate){
+    art.status='scheduled';art.scheduledDate=scheduledDate;
+    art.week='current';
+    S.weekSchedule.push({articleId:art.id,date:scheduledDate,published:false});
+    toGroup(gid,`<span style="color:var(--blue)"><i class="fa-solid fa-clock" style="font-size:9px"></i> scheduled for <strong>${fmtDate(scheduledDate)}</strong></span>`);
+    closeGroup(gid,`<span style="color:var(--blue);font-size:10px"><i class="fa-solid fa-clock"></i> scheduled</span>`);
+  }else{
+    art.status='draft';
+    closeGroup(gid,`<span style="color:var(--yellow);font-size:10px"><i class="fa-solid fa-pen"></i> draft</span>`);
+  }
+
+  updateStatBar();renderQueues();
+  return art;
 }
 
-function togGroup(gid){
-  const body=$('gbdy-'+gid);const arr=$('garr-'+gid);
-  if(!body)return;
-  const g=S.groups[gid];g.collapsed=!g.collapsed;
-  body.style.display=g.collapsed?'none':'';
-  if(arr)arr.style.transform=g.collapsed?'rotate(-90deg)':'';
+// ── Write full article from existing outline ──────────────
+async function execWriteFull(art){
+  const gid='wf_'+Date.now();
+  art.status='writing';renderQueues();
+  openGroup(gid,`<i class="fa-solid fa-pen-nib" style="color:var(--purple);font-size:9px"></i> &nbsp;Writing full article: <em style="color:var(--text2)">"${art.title.slice(0,35)}…"</em>`);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-list-ol" style="font-size:9px"></i> using existing ${art.outline.length}-section outline</span>`);
+  await sl(600);
+  const wc=rnd(Math.floor(S.wlen*.92),Math.floor(S.wlen*1.12));
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-pen-nib" style="font-size:9px"></i> writing ${wc}-word article<span class="tdots"></span></span>`);
+  await sl(rnd(1800,3200));
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> SEO & readability check<span class="tdots"></span></span>`);
+  await sl(rnd(700,1000));
+  const seo=rnd(79,96);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${wc} words · SEO <strong style="color:${seo>=85?'var(--green)':'var(--yellow)'}">${seo}/100</strong></span>`);
+  closeGroup(gid,`<span style="color:var(--yellow);font-size:10px"><i class="fa-solid fa-pen"></i> draft ready</span>`);
+  art.wordCount=wc;art.seoScore=seo;
+  art.content=buildContent(art.title,art.keywords,art.outline);
+  art.status='draft';
+  S.kwPositions.push({term:art.keywords[0]||art.title,rank:rnd(18,55),old:rnd(60,110)});
+  S.stats.kwRanking+=rnd(1,3);
+  updateStatBar();renderQueues();
+  agentSay(`<i class="fa-solid fa-pen" style="color:var(--yellow)"></i> draft ready — review it, then click <span style="color:var(--green)">Publish</span> when you're happy`);
 }
-
-function toGroup(gid,html){
-  const body=$('gbdy-'+gid);if(!body)return agentAdd(html);
-  const line=document.createElement('div');
-  line.style.cssText='padding:2px 13px;line-height:1.75;font-size:12px';
-  line.innerHTML=html;body.appendChild(line);
-  scrollEl('agent-log');
-}
-
-function closeGroup(gid,finalHtml){
-  const sts=$('gsts-'+gid);
-  if(sts){sts.className='';sts.innerHTML=finalHtml||'<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> done</span>'}
-  if(S.groups[gid])S.groups[gid].done=true;
-  if(S.currentGroupId===gid)S.currentGroupId=null;
-}
-
-function agentAdd(html){
-  const d=$('agent-log');if(!d)return;
-  const row=document.createElement('div');
-  row.style.cssText='padding:2px 13px;line-height:1.75;font-size:12px';
-  row.innerHTML=html||'&nbsp;';
-  d.appendChild(row);scrollEl('agent-log');
-}
-function agentSay(html){
-  agentAdd(`<span style="color:var(--green2);font-weight:600"><i class="fa-solid fa-robot" style="font-size:9px;margin-right:3px"></i>seobot:</span> ${html}`);
-}
-function agentSpace(){agentAdd('')}
 
 // ═══════════════════════════════════════════════════════════
-// BOOT SESSION — completely fresh, no pre-loaded articles
+// BOOT SESSION
 // ═══════════════════════════════════════════════════════════
 async function bootSession(){
   $('agent-log').innerHTML='';
   const gid='boot'+Date.now();
-  openGroup(gid,`<i class="fa-solid fa-power-off" style="color:var(--green);font-size:9px"></i> &nbsp;Engine initializing for <strong>${S.domain}</strong>`);
+  openGroup(gid,`<i class="fa-solid fa-power-off" style="color:var(--green);font-size:9px"></i> &nbsp;Engine starting for <strong>${S.domain}</strong>`);
   await sl(400);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> niche confirmed: <span style="color:var(--teal)">${S.niche}</span></span>`);
-  await sl(400);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> keyword database loaded — ${rnd(89,145)} opportunities found</span>`);
-  await sl(400);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> autopilot ${S.apOn?'<span style="color:var(--green)">enabled</span>':'<span style="color:var(--orange)">disabled</span>'}</span>`);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> niche: <span style="color:var(--teal)">${S.niche}</span></span>`);
+  await sl(350);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> ${rnd(89,145)} keyword opportunities loaded</span>`);
+  await sl(350);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> posting schedule: <span style="color:var(--blue)">${S.ppw}x per week</span> · word length: <span style="color:var(--blue)">${S.wlen.toLocaleString()} words</span></span>`);
+  await sl(350);
+  const sched=getWeekScheduleDates(S.ppw);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-check" style="color:var(--green);font-size:9px"></i> this week's publish dates: <span style="color:var(--blue)">${sched.map(fmtDate).join(', ')}</span></span>`);
   closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> ready</span>`);
-  await sl(600);
-  agentSay(`Welcome! Your site has been connected. No articles have been written yet.`);
-  await sl(700);
-  agentSay(`I'll ${S.apOn?'start writing your first article automatically':'wait for your commands'}. Type <span style="color:var(--green)">help</span> to see what I can do.`);
+  await sl(500);
 
   if(S.apOn){
+    agentSay(`<i class="fa-solid fa-robot" style="color:var(--green)"></i> <span style="color:var(--green)">Autopilot is ON.</span> I'll generate <strong>${S.ppw} articles</strong> for this week, schedule them automatically, then pause. You'll get a notification when each one goes live.`);
     await sl(1500);
-    runAPCycle();
+    runAutopilotWeek();
+  }else{
+    agentSay(`<i class="fa-solid fa-user" style="color:var(--yellow)"></i> <span style="color:var(--yellow)">Manual mode.</span> I'll create <strong>outlines</strong> for you to review. You decide which articles to write and when to publish. Type <span style="color:var(--green)">help</span> to see all commands.`);
   }
 }
 
 // ═══════════════════════════════════════════════════════════
-// AUTOPILOT CYCLE — picks a keyword, researches, writes
+// AUTOPILOT WEEK ENGINE
+// Generates exactly ppw articles for this week, then pauses
 // ═══════════════════════════════════════════════════════════
-async function runAPCycle(){
-  if(S.apRunning||!S.apOn)return;
-  S.apRunning=true;S.apCycles++;
+async function runAutopilotWeek(){
+  if(!S.apOn||S.apWeekDone)return;
+  S.apRunning=true;
+  const scheduleDates=getWeekScheduleDates(S.ppw);
+  // Filter out dates already scheduled
+  const usedDates=S.weekSchedule.map(s=>s.date?.toDateString());
+  const available=scheduleDates.filter(d=>!usedDates.includes(d.toDateString()));
 
-  const kw=pick(S.nicheKw);
-  const title=kwToTitle(kw);
-  const gid='ap'+Date.now();
-  const atag=`<span class="atag"><i class="fa-solid fa-pen-nib" style="font-size:8px"></i> ${title.slice(0,22)}…</span>`;
-
-  openGroup(gid,`<i class="fa-solid fa-robot" style="color:var(--purple);font-size:9px"></i> &nbsp;Autopilot writing: <em style="color:var(--text2)">${kw}</em>`);
-
-  // Research phase
-  await sl(600);
-  const queries=generateSearchQueries(kw);
-  for(const q of queries){
-    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-brands fa-google" style="font-size:9px;color:#4285f4"></i> searching: <em>"${q}"</em></span>`);
-    await sl(rnd(300,600));
+  if(available.length===0){
+    S.apWeekDone=true;S.apRunning=false;
+    agentSay(`<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> <span style="color:var(--green)">This week's content is fully scheduled!</span> Autopilot is resting until next week. Each article will publish automatically on its scheduled date.`);
+    renderWeekCalendar();
+    return;
   }
-  const sources=rnd(14,28);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> collected ${sources} sources from ${queries.length} searches</span>`);
-  await sl(400);
 
-  // Analysis phase
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-brain" style="font-size:9px"></i> analyzing sources<span class="tdots"></span></span>`);
-  await sl(rnd(1800,2800));
-  const processed=sources-rnd(0,2);
-  const seconds=(rnd(35,65)+rnd(0,99)/100).toFixed(2);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> processed ${processed}/${sources} sources in ${seconds}s</span>`);
-  await sl(300);
+  agentSay(`<i class="fa-solid fa-robot" style="color:var(--purple)"></i> <span style="color:var(--purple)">Starting week batch</span> — generating <strong>${available.length}</strong> article${available.length>1?'s':''}…`);
+  await sl(800);
 
-  // Outline phase
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-list-ol" style="font-size:9px"></i> building article outline<span class="tdots"></span></span>`);
-  await sl(rnd(1200,2000));
-  const sections=rnd(5,8);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> outline ready — ${sections} sections, ${rnd(3,6)} FAQs planned</span>`);
-  await sl(300);
+  for(let i=0;i<available.length;i++){
+    if(!S.apOn)break; // stop if user turns off AP mid-cycle
+    const kw=S.nicheKw[i % S.nicheKw.length] || S.nicheKw[0];
+    const title=kwToTitle(kw);
+    const keywords=[kw,...S.nicheKw.filter(k=>k!==kw).slice(0,3)];
+    const schedDate=available[i];
 
-  // Writing phase
-  const wc=rnd(Math.floor(S.wlen*0.9),Math.floor(S.wlen*1.15));
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-pen" style="font-size:9px"></i> writing draft — targeting ${S.wlen} words<span class="tdots"></span></span>`);
-  await sl(rnd(2500,4000));
+    const gid='ap_'+Date.now();
+    openGroup(gid,`<i class="fa-solid fa-robot" style="color:var(--purple);font-size:9px"></i> &nbsp;[${i+1}/${available.length}] <em style="color:var(--text2)">"${title.slice(0,38)}…"</em>`);
 
-  // SEO scoring
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> running SEO analysis<span class="tdots"></span></span>`);
-  await sl(rnd(800,1400));
-  const seoScore=rnd(78,96);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> SEO score: <strong style="color:${seoScore>=85?'var(--green)':'var(--yellow)'}">${seoScore}/100</strong> &nbsp;·&nbsp; ${wc} words &nbsp;·&nbsp; readability: ${pick(['Good','Very Good','Excellent'])}</span>`);
-  await sl(300);
+    // Research
+    const queries=[`${kw} guide ${new Date().getFullYear()}`,`best ${kw} tips`,`how to ${kw}`];
+    for(const q of queries){
+      toGroup(gid,`<span style="color:var(--dim)"><i class="fa-brands fa-google" style="font-size:9px;color:#4285f4"></i> searching: "${q}"</span>`);
+      await sl(rnd(200,400));
+    }
+    const src=rnd(14,26);
+    toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${src} sources · processing<span class="tdots"></span></span>`);
+    await sl(rnd(1400,2200));
+    toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${src-rnd(0,2)} processed in ${(rnd(25,60)+rnd(0,99)/100).toFixed(2)}s</span>`);
 
-  // Add to articles
-  const keywords=[kw,...S.nicheKw.filter(k=>k!==kw).slice(0,3)];
-  const art={
-    id:'art_'+S.articleIdCounter++,
-    title,status:'draft',
-    keywords,seoScore,wordCount:wc,
-    content:'',week:S.apCycles<=2?'current':'upcoming'
-  };
-  S.articles.push(art);
+    // Outline
+    await sl(300);
+    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-list-ol" style="font-size:9px"></i> building outline<span class="tdots"></span></span>`);
+    await sl(rnd(700,1200));
+    const outline=buildOutline(title,keywords);
+    toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> outline: ${outline.length} sections</span>`);
 
-  // Update stats
-  S.stats.kwRanking+=rnd(2,6);
-  S.kwPositions.push({term:kw,rank:rnd(18,65),old:rnd(70,120)});
-  updateStatBar();renderQueues();
+    // Write
+    await sl(300);
+    const wc=rnd(Math.floor(S.wlen*.92),Math.floor(S.wlen*1.12));
+    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-pen-nib" style="font-size:9px"></i> writing ${wc}-word article<span class="tdots"></span></span>`);
+    await sl(rnd(2200,3800));
 
-  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> draft ready</span>`);
-  await sl(400);
-  agentSay(`${atag} draft complete — <span style="color:var(--yellow)">review it in the queue</span> and click <strong>View</strong> to read before approving`);
+    // SEO
+    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> SEO scoring<span class="tdots"></span></span>`);
+    await sl(rnd(700,1100));
+    const seo=rnd(79,96);
+    toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${wc}w · SEO <strong style="color:${seo>=85?'var(--green)':'var(--yellow)'}">${seo}/100</strong> · readability: ${pick(['Good','Very Good','Excellent'])}</span>`);
+    toGroup(gid,`<span style="color:var(--blue)"><i class="fa-solid fa-calendar-check" style="font-size:9px"></i> scheduled for <strong>${fmtDate(schedDate)}</strong></span>`);
 
-  S.apRunning=false;
+    // Create article
+    const art={
+      id:'art_'+S.articleIdCounter++,
+      title, keywords, outline,
+      status:'scheduled',
+      wordCount:wc, seoScore:seo,
+      content:buildContent(title,keywords,outline),
+      scheduledDate:schedDate,
+      publishedUrl:'',week:'current',
+      source:'autopilot',createdAt:new Date(),
+    };
+    S.articles.push(art);
+    S.weekSchedule.push({articleId:art.id,date:schedDate,published:false});
+    S.weekGenCount++;
+    S.stats.kwRanking+=rnd(2,5);
+    S.kwPositions.push({term:kw,rank:rnd(18,55),old:rnd(60,110)});
+    updateStatBar();renderQueues();
 
-  // Schedule next cycle if autopilot still on
-  if(S.apOn&&S.articles.length<S.ppw*4){
-    await sl(rnd(8000,15000));
-    runAPCycle();
+    closeGroup(gid,`<span style="color:var(--blue);font-size:10px"><i class="fa-solid fa-calendar-check"></i> ${fmtDate(schedDate)}</span>`);
+    agentSay(`<i class="fa-solid fa-calendar-check" style="color:var(--blue)"></i> "<em>${title.slice(0,35)}…</em>" — scheduled for <span style="color:var(--blue)">${fmtDate(schedDate)}</span>`);
+
+    if(i<available.length-1)await sl(rnd(3000,5000));
   }
+
+  S.apWeekDone=true;S.apRunning=false;
+  await sl(800);
+  agentSay(`<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> <span style="color:var(--green)">Week complete!</span> All ${S.ppw} articles are researched, written & scheduled. I'll publish each one automatically on its date. Autopilot is now resting until next week. 🎉`);
+  renderWeekCalendar();
 }
 
 function kwToTitle(kw){
@@ -873,15 +1249,61 @@ function kwToTitle(kw){
     `${cap(kw)} for Beginners: Start Here`,
     `Why ${cap(kw)} Is Essential for Your Success`,
     `The Ultimate ${cap(kw)} Strategy Guide`,
-    `${cap(kw)} Mistakes You're Probably Making`,
-    `How to Improve Your ${cap(kw)} Results Fast`,
+    `${cap(kw)} Mistakes You're Probably Making (And How to Fix Them)`,
+    `How to Get Real Results with ${cap(kw)}`,
     `${cap(kw)}: Proven Techniques for ${new Date().getFullYear()}`,
   ];
   return pick(templates);
 }
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-function generateSearchQueries(kw){
-  return[`${kw} guide ${new Date().getFullYear()}`,`best ${kw} tips`,`how to ${kw}`,`${kw} for beginners`].slice(0,rnd(3,4));
+
+// ═══════════════════════════════════════════════════════════
+// PUBLISH
+// ═══════════════════════════════════════════════════════════
+async function execPublish(){
+  const art=S.articles.find(a=>['draft','scheduled'].includes(a.status));
+  if(!art){
+    agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--orange)"></i> no articles ready to publish — ${S.apOn?'autopilot is writing them now':'write an article first with the write command'}`);
+    return;
+  }
+  await execPublishArticle(art.id);
+}
+
+async function execPublishArticle(id, silent=false){
+  const art=S.articles.find(a=>a.id===id);if(!art)return;
+  const conn=S.connections.find(c=>c.connected);
+  const cms=conn?conn.name:'your site';
+
+  const gid='pub_'+Date.now();
+  openGroup(gid,`<i class="fa-solid fa-paper-plane" style="color:var(--green);font-size:9px"></i> &nbsp;Publishing "${art.title.slice(0,32)}…" to ${cms}`);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-plug" style="font-size:9px"></i> connecting to ${cms}<span class="tdots"></span></span>`);
+  await sl(900);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> connected${conn?` to ${cms} API`:' (demo mode — no CMS connected)'}</span>`);
+  await sl(400);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-tags" style="font-size:9px"></i> adding SEO meta: title, description, schema markup<span class="tdots"></span></span>`);
+  await sl(800);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-image" style="font-size:9px"></i> optimizing featured image & alt tags<span class="tdots"></span></span>`);
+  await sl(600);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-upload" style="font-size:9px"></i> pushing to ${cms}<span class="tdots"></span></span>`);
+  await sl(1100);
+
+  const slug=art.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+  art.publishedUrl=`https://${S.domain}/blog/${slug}`;
+  art.status='published';
+  const slot=S.weekSchedule.find(s=>s.articleId===id);
+  if(slot)slot.published=true;
+
+  S.stats.published++;
+  S.stats.visits+=rnd(60,220);
+  S.stats.visitsTrend=rnd(10,45);
+  S.stats.trafficHistory.push(S.stats.visits);
+  updateStatBar();renderQueues();
+
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> live → <span style="color:var(--blue)">${art.publishedUrl}</span></span>`);
+  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> live</span>`);
+
+  if(!silent){
+    agentSay(`<i class="fa-solid fa-check-double" style="color:var(--green)"></i> <span style="color:var(--green)">Published!</span> Your article is now live. Google will index it within 24-72 hours. <span style="color:var(--blue)">${art.publishedUrl}</span>`);
+  }
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -889,25 +1311,41 @@ function generateSearchQueries(kw){
 // ═══════════════════════════════════════════════════════════
 function toggleAP(){
   S.apOn=!S.apOn;
-  const tog=$('ap-toggle');const lbl=$('ap-label');
+  S.apWeekDone=S.apOn?false:S.apWeekDone;
+  updateAPUI();
+  updateHlModeHint();
   if(S.apOn){
-    tog.classList.add('on');lbl.textContent='ON';lbl.style.color='var(--green)';
-    $('ap-status-dot').style.background='var(--green)';$('ap-status-dot').style.boxShadow='0 0 5px var(--green)';
-    agentSay(`<i class="fa-solid fa-circle-play" style="color:var(--green)"></i> <span style="color:var(--green)">autopilot enabled</span> — resuming autonomous research & writing`);
-    if(!S.apRunning)runAPCycle();
+    agentSay(`<i class="fa-solid fa-circle-play" style="color:var(--green)"></i> <span style="color:var(--green)">Autopilot ON</span> — I'll schedule posts for you automatically. All ${S.ppw} posts for this week will be generated and scheduled, then I'll pause.`);
+    if(!S.apRunning&&!S.apWeekDone)setTimeout(runAutopilotWeek,1000);
   }else{
-    tog.classList.remove('on');lbl.textContent='OFF';lbl.style.color='var(--dim)';
-    $('ap-status-dot').style.background='var(--orange)';$('ap-status-dot').style.boxShadow='none';
-    agentSay(`<i class="fa-solid fa-circle-pause" style="color:var(--orange)"></i> <span style="color:var(--orange)">autopilot paused</span> — use manual commands. Type <span style="color:var(--green)">help</span>`);
+    agentSay(`<i class="fa-solid fa-circle-pause" style="color:var(--orange)"></i> <span style="color:var(--orange)">Manual mode</span> — I'll create outlines for you to review. You choose what to write and when to publish. Type <span style="color:var(--green)">help</span> for commands.`);
   }
+  renderQueues();
+}
+
+// ═══════════════════════════════════════════════════════════
+// KEYWORD DISCOVERY
+// ═══════════════════════════════════════════════════════════
+async function execKeywords(){
+  const gid='kw_'+Date.now();
+  openGroup(gid,`<i class="fa-solid fa-key" style="color:var(--yellow);font-size:9px"></i> &nbsp;Keyword Discovery — ${S.niche}`);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass" style="font-size:9px"></i> scanning low-competition terms in your niche<span class="tdots"></span></span>`);
+  await sl(rnd(1200,2000));
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-filter" style="font-size:9px"></i> filtering: difficulty LOW · volume >1K · intent: informational<span class="tdots"></span></span>`);
+  await sl(rnd(700,1200));
+  const opps=S.nicheKw.slice(0,6).map(kw=>({kw,vol:rnd(2,14)+'K',diff:pick(['LOW','LOW','LOW','MED']),score:rnd(76,95)}));
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> found ${opps.length}+ high-opportunity keywords:</span>`);
+  opps.forEach(o=>toGroup(gid,`&nbsp;&nbsp;<span style="color:var(--green)">✓</span> <span style="color:var(--text)">"${o.kw}"</span> <span style="color:var(--dim)">— vol ${o.vol} · ${o.diff} difficulty · score ${o.score}</span>`));
+  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> ${opps.length}+ found</span>`);
+  agentSay(`Type <span style="color:var(--green)">write [keyword]</span> to create an article on any topic, or use <span style="color:var(--green)">Generate Headlines</span> to create headline variations.`);
 }
 
 // ═══════════════════════════════════════════════════════════
 // HEADLINE MODAL
 // ═══════════════════════════════════════════════════════════
 function openHlModal(){
-  S.hlCount=5;
-  $('hl-topic').value='';
+  S.hlCount=5;$('hl-topic').value='';
+  updateHlModeHint();
   $('hl-modal').classList.add('open');
 }
 function selHlN(n,btn){
@@ -916,42 +1354,61 @@ function selHlN(n,btn){
   btn.className='btn btn-g hl-n';
 }
 
+function buildHeadlines(n,topic){
+  const tc=cap(topic);
+  return[
+    {title:`The Complete ${tc} Guide for ${new Date().getFullYear()}`,vol:'8.2K',diff:'LOW',score:92},
+    {title:`How to Use ${tc} to Grow Your Business Fast`,vol:'5.4K',diff:'LOW',score:88},
+    {title:`${tc}: A Beginner's Roadmap from Zero to Results`,vol:'6.1K',diff:'LOW',score:90},
+    {title:`10 ${tc} Mistakes Most People Make (And How to Fix Them)`,vol:'4.8K',diff:'LOW',score:85},
+    {title:`Why ${tc} Is the #1 Strategy Right Now`,vol:'3.9K',diff:'LOW',score:83},
+    {title:`${tc} vs Old Methods: Full Honest Comparison`,vol:'2.7K',diff:'LOW',score:79},
+    {title:`How We 2x'd Traffic Using ${tc}`,vol:'5.0K',diff:'MED',score:81},
+    {title:`The Ultimate ${tc} Checklist (Step-by-Step)`,vol:'7.3K',diff:'LOW',score:94},
+    {title:`${tc} for Small Businesses: What Actually Works`,vol:'4.2K',diff:'LOW',score:87},
+    {title:`Getting Started with ${tc}: Simple 5-Step Framework`,vol:'6.5K',diff:'LOW',score:89},
+  ].slice(0,Math.min(n,10));
+}
+
 async function runGenerateHeadlines(){
   closeModal('hl-modal');
-  const topic=($('hl-topic').value.trim())||S.niche+' tips';
+  const topic=($('hl-topic').value.trim())||S.niche;
   const n=S.hlCount;
-  const gid='hl'+Date.now();
+  const gid='hl_'+Date.now();
 
   openGroup(gid,`<i class="fa-solid fa-wand-magic-sparkles" style="color:var(--purple);font-size:9px"></i> &nbsp;Generating ${n} headline ideas: <em style="color:var(--text2)">${topic}</em>`);
   toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass" style="font-size:9px"></i> researching top-ranking articles in your niche<span class="tdots"></span></span>`);
-  await sl(1200);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-chart-bar" style="font-size:9px"></i> analyzing search volume and keyword difficulty<span class="tdots"></span></span>`);
-  await sl(1000);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-brain" style="font-size:9px"></i> generating optimized headline variations<span class="tdots"></span></span>`);
   await sl(1100);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> generated ${n} high-potential headlines — select below</span>`);
-  await sl(200);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-chart-bar" style="font-size:9px"></i> analyzing search volume & keyword difficulty<span class="tdots"></span></span>`);
+  await sl(900);
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-brain" style="font-size:9px"></i> generating optimized headline variations<span class="tdots"></span></span>`);
+  await sl(1000);
 
   const headlines=buildHeadlines(n,topic);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> generated ${n} headlines — select below</span>`);
+  await sl(200);
 
-  // Render cards inside group body
   const body=$('gbdy-'+gid);
   if(body){
     const wrap=document.createElement('div');
-    wrap.style.cssText='padding:5px 5px 6px';
-    wrap.innerHTML=`<div style="color:var(--dim);font-size:10px;padding:2px 9px 7px"><i class="fa-solid fa-hand-pointer" style="font-size:9px;color:var(--yellow)"></i> Click to select, then choose an action below</div>`;
+    wrap.style.cssText='padding:6px 6px 8px';
+
+    const modeNote=S.apOn
+      ?`<div style="background:rgba(0,232,122,.04);border:1px solid rgba(0,232,122,.12);border-radius:var(--r);padding:7px 10px;margin-bottom:8px;font-size:10px;color:var(--dim)"><i class="fa-solid fa-robot" style="color:var(--green);font-size:9px"></i> <strong style="color:var(--text)">Autopilot mode:</strong> Selected articles will be fully written & scheduled automatically.</div>`
+      :`<div style="background:rgba(179,136,255,.04);border:1px solid rgba(179,136,255,.12);border-radius:var(--r);padding:7px 10px;margin-bottom:8px;font-size:10px;color:var(--dim)"><i class="fa-solid fa-user" style="color:var(--yellow);font-size:9px"></i> <strong style="color:var(--text)">Manual mode:</strong> Outlines will be created for your review. You write full articles when ready.</div>`;
+    wrap.innerHTML=modeNote+`<div style="color:var(--dim);font-size:10px;padding:0 4px 6px"><i class="fa-solid fa-hand-pointer" style="font-size:9px;color:var(--yellow)"></i> Click to select headlines, then use the buttons below</div>`;
 
     headlines.forEach((hl,idx)=>{
       const card=document.createElement('div');
       card.id=`hlc-${gid}-${idx}`;
-      card.style.cssText='background:var(--bg4);border:1px solid var(--border2);border-radius:var(--r);padding:9px 11px;margin:0 4px 4px;display:flex;align-items:flex-start;gap:9px;cursor:pointer;transition:border-color .12s';
+      card.style.cssText='background:var(--bg4);border:1px solid var(--border2);border-radius:var(--r);padding:9px 11px;margin:0 0 5px;display:flex;align-items:flex-start;gap:9px;cursor:pointer;transition:all .12s';
       card.innerHTML=`
-        <input type="checkbox" id="hlck-${gid}-${idx}" style="accent-color:var(--green);width:13px;height:13px;cursor:pointer;margin-top:1px;flex-shrink:0">
+        <input type="checkbox" id="hlck-${gid}-${idx}" style="accent-color:var(--green);width:13px;height:13px;cursor:pointer;margin-top:2px;flex-shrink:0">
         <div style="flex:1;min-width:0">
-          <div style="font-size:12px;color:var(--text);margin-bottom:3px">${hl.title}</div>
+          <div style="font-size:11px;color:var(--text);margin-bottom:4px;line-height:1.4">${hl.title}</div>
           <div style="display:flex;gap:9px;flex-wrap:wrap">
-            <span style="font-size:10px;color:var(--dim)"><i class="fa-solid fa-chart-bar" style="font-size:8px"></i> vol ${hl.vol}</span>
-            <span style="font-size:10px;color:var(--dim)"><i class="fa-solid fa-gauge" style="font-size:8px"></i> ${hl.diff} difficulty</span>
+            <span style="font-size:10px;color:var(--dim)"><i class="fa-solid fa-chart-bar" style="font-size:8px"></i> ${hl.vol}/mo</span>
+            <span style="font-size:10px;color:${hl.diff==='LOW'?'var(--green)':'var(--yellow)'}"><i class="fa-solid fa-gauge" style="font-size:8px"></i> ${hl.diff} difficulty</span>
             <span style="font-size:10px;color:var(--green)"><i class="fa-solid fa-star" style="font-size:8px"></i> score ${hl.score}</span>
           </div>
         </div>`;
@@ -965,17 +1422,13 @@ async function runGenerateHeadlines(){
       wrap.appendChild(card);
     });
 
-    // Action row
     const acts=document.createElement('div');
-    acts.style.cssText='display:flex;gap:6px;padding:6px 4px 2px;flex-wrap:wrap';
+    acts.style.cssText='display:flex;gap:6px;padding:7px 0 2px;flex-wrap:wrap';
     acts.innerHTML=`
-      <button class="btn btn-g" style="font-size:11px;padding:5px 10px" onclick="addHlToPending('${gid}',${JSON.stringify(headlines).replace(/"/g,'&quot;')})">
-        <i class="fa-solid fa-plus" style="font-size:9px"></i> Add to Queue
+      <button class="btn btn-g" style="font-size:11px;padding:5px 11px" onclick="addSelectedHl('${gid}',${n})">
+        <i class="fa-solid fa-bolt" style="font-size:9px"></i> ${S.apOn?'Write & Schedule':'Create Outlines'}
       </button>
-      <button class="btn btn-p" style="font-size:11px;padding:5px 10px" onclick="writeHlNow('${gid}',${JSON.stringify(headlines).replace(/"/g,'&quot;')})">
-        <i class="fa-solid fa-bolt" style="font-size:9px"></i> Write Now
-      </button>
-      <button class="btn" style="font-size:11px;padding:5px 10px" onclick="selectAllHl('${gid}',${n})">
+      <button class="btn" style="font-size:11px;padding:5px 11px" onclick="selectAllHl('${gid}',${n})">
         <i class="fa-solid fa-check-double" style="font-size:9px"></i> Select All
       </button>`;
     wrap.appendChild(acts);
@@ -985,44 +1438,30 @@ async function runGenerateHeadlines(){
   scrollEl('agent-log');
 }
 
-function buildHeadlines(n,topic){
-  const templates=[
-    {t:`The Complete ${cap(topic)} Guide for ${new Date().getFullYear()}`,v:'8.2K',d:'LOW',s:92},
-    {t:`How to Use ${cap(topic)} to Grow Your Business`,v:'5.4K',d:'LOW',s:88},
-    {t:`${cap(topic)}: Beginner's Roadmap from Zero to Results`,v:'6.1K',d:'LOW',s:90},
-    {t:`10 ${cap(topic)} Mistakes Most People Make`,v:'4.8K',d:'LOW',s:85},
-    {t:`Why ${cap(topic)} Is the #1 Strategy in ${new Date().getFullYear()}`,v:'3.9K',d:'LOW',s:83},
-    {t:`${cap(topic)} vs Traditional Methods: Full Comparison`,v:'2.7K',d:'LOW',s:79},
-    {t:`How We Doubled Traffic Using ${cap(topic)}`,v:'5.0K',d:'MED',s:81},
-    {t:`The Ultimate ${cap(topic)} Checklist (Free Download)`,v:'7.3K',d:'LOW',s:94},
-    {t:`${cap(topic)} for Small Businesses: What Actually Works`,v:'4.2K',d:'LOW',s:87},
-    {t:`Getting Started with ${cap(topic)}: 5-Step Framework`,v:'6.5K',d:'LOW',s:89},
-  ];
-  return templates.slice(0,Math.min(n,templates.length)).map(t=>({title:t.t,vol:t.v,diff:t.d,score:t.s}));
-}
-
-function addHlToPending(gid,headlines){
-  const added=[];
-  headlines.forEach((hl,idx)=>{
-    const cb=document.getElementById(`hlck-${gid}-${idx}`);
-    if(cb&&cb.checked){
-      S.articles.push({id:'art_'+S.articleIdCounter++,title:hl.title,status:'pending',keywords:[],seoScore:0,wordCount:0,content:'',week:'upcoming'});
-      added.push(hl.title);
-    }
-  });
-  if(!added.length){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--yellow)"></i> select at least one headline first`);return}
-  renderQueues();
-  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> added ${added.length} headline${added.length>1?'s':''} to queue — <span style="color:var(--yellow)">pending your approval</span>`);
-}
-
-function writeHlNow(gid,headlines){
+function addSelectedHl(gid,n){
   const selected=[];
-  headlines.forEach((hl,idx)=>{
-    const cb=document.getElementById(`hlck-${gid}-${idx}`);
-    if(cb&&cb.checked)selected.push(hl);
+  for(let i=0;i<n;i++){
+    const cb=document.getElementById(`hlck-${gid}-${i}`);
+    const card=document.getElementById(`hlc-${gid}-${i}`);
+    if(cb&&cb.checked){
+      const title=card.querySelector('div[style*="font-size:11px"]')?.textContent||'Article';
+      selected.push(title);
+    }
+  }
+  if(!selected.length){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--yellow)"></i> Select at least one headline first`);return}
+
+  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> Processing <strong>${selected.length}</strong> headline${selected.length>1?'s':''}…`);
+  selected.forEach((title,i)=>{
+    setTimeout(()=>{
+      const kws=[title.split(' ').slice(0,3).join(' ').toLowerCase(),...S.nicheKw.slice(0,3)];
+      const schedDate=S.apOn?(getNextScheduleDate()||new Date(Date.now()+(i+1)*86400000)):null;
+      if(S.apOn&&schedDate){
+        runPipeline(title,kws,{fullWrite:true,scheduledDate:schedDate,source:'headline'});
+      }else{
+        runPipeline(title,kws,{fullWrite:false,source:'headline'});
+      }
+    },i*500);
   });
-  if(!selected.length){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--yellow)"></i> select at least one headline first`);return}
-  selected.forEach(hl=>setTimeout(()=>execWrite(hl.title),300));
 }
 
 function selectAllHl(gid,n){
@@ -1034,100 +1473,18 @@ function selectAllHl(gid,n){
 }
 
 // ═══════════════════════════════════════════════════════════
-// WRITE COMMAND — full simulation
+// WRITE COMMAND (manual)
 // ═══════════════════════════════════════════════════════════
 async function execWrite(topic){
-  const gid='wr'+Date.now();
-  const short=topic.slice(0,32)+(topic.length>32?'…':'');
-  openGroup(gid,`<i class="fa-solid fa-pen-nib" style="color:var(--purple);font-size:9px"></i> &nbsp;Writing: <em style="color:var(--text2)">"${short}"</em>`);
-
-  const queries=generateSearchQueries(topic);
-  for(const q of queries){
-    toGroup(gid,`<span style="color:var(--dim)"><i class="fa-brands fa-google" style="font-size:9px;color:#4285f4"></i> searching: "${q}"</span>`);
-    await sl(rnd(250,500));
-  }
-  const src=rnd(12,22);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> collected ${src} sources</span>`);
-  await sl(300);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-brain" style="font-size:9px"></i> analyzing &amp; extracting key insights<span class="tdots"></span></span>`);
-  await sl(rnd(1600,2400));
-  const proc=src-rnd(0,2);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> processed ${proc}/${src} sources</span>`);
-  await sl(200);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-list-ol" style="font-size:9px"></i> building outline<span class="tdots"></span></span>`);
-  await sl(rnd(1000,1600));
-  const wc=rnd(Math.floor(S.wlen*.9),Math.floor(S.wlen*1.15));
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-pen" style="font-size:9px"></i> writing ${wc}-word draft<span class="tdots"></span></span>`);
-  await sl(rnd(2200,3500));
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> scoring SEO &amp; readability<span class="tdots"></span></span>`);
-  await sl(rnd(700,1200));
-  const seo=rnd(78,96);
   const kws=[topic.split(' ')[0].toLowerCase(),...S.nicheKw.slice(0,3)];
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${wc} words · SEO <strong style="color:${seo>=85?'var(--green)':'var(--yellow)'}">${seo}/100</strong> · readability ${pick(['Good','Very Good','Excellent'])}</span>`);
-  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> done</span>`);
-
-  const art={id:'art_'+S.articleIdCounter++,title:topic.charAt(0).toUpperCase()+topic.slice(1),status:'pending',keywords:kws,seoScore:seo,wordCount:wc,content:'',week:S.articles.length<2?'current':'upcoming'};
-  S.articles.push(art);
-  S.stats.kwRanking+=rnd(1,3);
-  updateStatBar();renderQueues();
-  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> draft ready — <span style="color:var(--yellow)">awaiting your approval</span> in the queue`);
-}
-
-// ═══════════════════════════════════════════════════════════
-// PUBLISH
-// ═══════════════════════════════════════════════════════════
-async function execPublish(){
-  const art=S.articles.find(a=>a.status==='draft'||a.status==='scheduled'||a.status==='pending');
-  if(!art){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--orange)"></i> no articles ready to publish — use autopilot or write a topic first`);return}
-
-  const conn=S.connections.find(c=>c.connected);
-  const cms=conn?conn.name:'WordPress (not connected — simulating)';
-
-  const gid='pub'+Date.now();
-  openGroup(gid,`<i class="fa-solid fa-paper-plane" style="color:var(--green);font-size:9px"></i> &nbsp;Publishing to ${cms}`);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-plug" style="font-size:9px"></i> connecting to CMS<span class="tdots"></span></span>`);
-  await sl(1000);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> connected to ${cms}</span>`);
-  await sl(400);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-tags" style="font-size:9px"></i> adding meta title, description, schema markup<span class="tdots"></span></span>`);
-  await sl(900);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-image" style="font-size:9px"></i> optimizing featured image &amp; alt tags<span class="tdots"></span></span>`);
-  await sl(700);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-upload" style="font-size:9px"></i> pushing to CMS<span class="tdots"></span></span>`);
-  await sl(1200);
-
-  const slug=art.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-  art.publishedUrl=`${S.domain}/blog/${slug}`;
-  art.status='published';
-  S.stats.published++;
-  S.stats.visits+=rnd(50,200);
-  S.stats.visitsTrend=rnd(8,45);
-  S.stats.trafficHistory.push(S.stats.visits);
-  updateStatBar();renderQueues();
-
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> published → <span style="color:var(--blue)">${art.publishedUrl}</span></span>`);
-  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> live</span>`);
-  agentSay(`<i class="fa-solid fa-check-double" style="color:var(--green)"></i> article is now <span style="color:var(--green)">live</span> — Google will index it within 24–72 hours`);
-}
-
-// ═══════════════════════════════════════════════════════════
-// KEYWORD DISCOVERY
-// ═══════════════════════════════════════════════════════════
-async function execKeywords(){
-  const gid='kw'+Date.now();
-  openGroup(gid,`<i class="fa-solid fa-key" style="color:var(--yellow);font-size:9px"></i> &nbsp;Keyword Discovery — ${S.niche}`);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-magnifying-glass" style="font-size:9px"></i> scanning low-competition keywords in ${S.niche}<span class="tdots"></span></span>`);
-  await sl(rnd(1200,2000));
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-filter" style="font-size:9px"></i> filtering by difficulty: LOW · search volume: >1K<span class="tdots"></span></span>`);
-  await sl(rnd(800,1400));
-  const count=rnd(14,25);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> found ${count} opportunities:</span>`);
-  const opportunities=S.nicheKw.slice(0,5).map(kw=>({kw,vol:rnd(2,12)+'K',diff:pick(['LOW','LOW','MED']),score:rnd(76,95)}));
-  opportunities.forEach(o=>{
-    toGroup(gid,`&nbsp;&nbsp;<span style="color:var(--green)">"${o.kw}"</span> <span style="color:var(--dim)">vol ${o.vol} · diff ${o.diff} · score ${o.score}</span>`);
-  });
-  closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> ${count} found</span>`);
-  agentSay(`type <span style="color:var(--green)">write [keyword]</span> to generate an article on any of these`);
+  const title=topic.charAt(0).toUpperCase()+topic.slice(1);
+  if(S.apOn){
+    const schedDate=getNextScheduleDate()||new Date();
+    await runPipeline(title,kws,{fullWrite:true,scheduledDate:schedDate,source:'manual'});
+    agentSay(`<i class="fa-solid fa-calendar-check" style="color:var(--blue)"></i> Article created and scheduled for <span style="color:var(--blue)">${fmtDate(schedDate)}</span>`);
+  }else{
+    await runPipeline(title,kws,{fullWrite:false,source:'manual'});
+  }
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1135,23 +1492,22 @@ async function execKeywords(){
 // ═══════════════════════════════════════════════════════════
 async function execAnalyzeComp(domain){
   closePanel();
-  const gid='cmp'+Date.now();
+  const gid='cmp_'+Date.now();
   openGroup(gid,`<i class="fa-solid fa-magnifying-glass-chart" style="color:var(--blue);font-size:9px"></i> &nbsp;Analyzing: ${domain}`);
-  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-spider" style="font-size:9px"></i> crawling top pages on ${domain}<span class="tdots"></span></span>`);
-  await sl(rnd(1500,2500));
+  toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-spider" style="font-size:9px"></i> crawling ${domain}<span class="tdots"></span></span>`);
+  await sl(rnd(1400,2400));
   const pages=rnd(30,90);const kws=rnd(150,600);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> crawled ${pages} pages, identified ${kws} ranking keywords</span>`);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> crawled ${pages} pages · ${kws} ranking keywords found</span>`);
   await sl(300);
   toGroup(gid,`<span style="color:var(--dim)"><i class="fa-solid fa-code-compare" style="font-size:9px"></i> comparing against your keyword profile<span class="tdots"></span></span>`);
-  await sl(rnd(1000,1800));
+  await sl(rnd(1000,1700));
   const gaps=rnd(8,28);
-  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> found ${gaps} keyword gaps you can target:</span>`);
-  const gapKws=S.nicheKw.slice(0,3);
-  gapKws.forEach((kw,i)=>{
-    toGroup(gid,`&nbsp;&nbsp;<span style="color:var(--dim)">${['├','├','└'][i]}─ "${kw}"</span> — <span style="color:var(--green)">vol ${rnd(2,10)}K · ${pick(['LOW','LOW','MED'])} difficulty</span>`);
+  toGroup(gid,`<span style="color:var(--green)"><i class="fa-solid fa-check" style="font-size:9px"></i> ${gaps} keyword gaps you can target:</span>`);
+  S.nicheKw.slice(0,4).forEach((kw,i)=>{
+    toGroup(gid,`&nbsp;&nbsp;<span style="color:var(--green)">✓</span> <span style="color:var(--text)">"${kw}"</span> <span style="color:var(--dim)">— vol ${rnd(2,10)}K · ${pick(['LOW','LOW','MED'])} difficulty</span>`);
   });
   closeGroup(gid,`<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> done</span>`);
-  agentSay(`type <span style="color:var(--green)">write [topic]</span> to target any of these gaps`);
+  agentSay(`Type <span style="color:var(--green)">write [keyword]</span> to target any gap, or use <span style="color:var(--green)">Generate Headlines</span> for headline ideas.`);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1160,7 +1516,7 @@ async function execAnalyzeComp(domain){
 const pTitles={
   stats:'<i class="fa-solid fa-chart-line"></i> Stats & Analytics',
   account:'<i class="fa-solid fa-user"></i> Account',
-  connections:'<i class="fa-solid fa-plug"></i> Connections',
+  connections:'<i class="fa-solid fa-plug"></i> CMS Connections',
   competitors:'<i class="fa-solid fa-bullseye"></i> Competitors',
 };
 function openPanel(id){
@@ -1176,14 +1532,13 @@ function closePanel(){
 }
 
 function buildPanel(id){
-  const pub=S.articles.filter(a=>a.status==='published');
-  const st=S.stats;
-
   if(id==='stats'){
-    const tbars=st.trafficHistory.slice(-8);
+    const pub=S.articles.filter(a=>a.status==='published');
+    const st=S.stats;
+    const tbars=[...st.trafficHistory.slice(-8)];
     while(tbars.length<8)tbars.unshift(rnd(50,200));
-    const maxH=Math.max(...tbars)||1;
-    return `
+    const maxH=Math.max(...tbars,1);
+    return`
     <div style="padding:14px;border-bottom:1px solid var(--border)">
       <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-chart-area" style="font-size:8px"></i> Traffic Overview</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
@@ -1203,49 +1558,42 @@ function buildPanel(id){
     </div>
     <div style="padding:14px;border-bottom:1px solid var(--border)">
       <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-ranking-star" style="font-size:8px"></i> Keyword Rankings</div>
-      ${S.kwPositions.length===0?`<div style="color:var(--dimmer);font-size:11px;text-align:center;padding:12px">No keywords ranking yet — publish articles to start tracking</div>`:
-      S.kwPositions.slice(-5).map(k=>`
-        <div style="margin-bottom:11px">
+      ${S.kwPositions.length===0?`<div style="color:var(--dimmer);font-size:11px;text-align:center;padding:12px">No keywords tracked yet — publish articles to start</div>`:
+      S.kwPositions.slice(-6).map(k=>`
+        <div style="margin-bottom:10px">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-            <span style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px">${k.term}</span>
+            <span style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px;color:var(--text2)">${k.term}</span>
             <span style="font-size:11px;color:var(--green)">#${k.rank} <span style="color:var(--dimmer)">← #${k.old}</span></span>
           </div>
           <div class="bb"><div class="bf" style="width:${Math.max(5,100-k.rank)}%"></div></div>
         </div>`).join('')}
     </div>
     <div style="padding:14px">
-      <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-chart-bar" style="font-size:8px"></i> Publishing Stats</div>
       ${[
-        ['<i class="fa-solid fa-newspaper"></i> articles_published',st.published,st.published>0?'var(--green)':''],
-        ['<i class="fa-solid fa-key"></i> keywords_ranking',st.kwRanking||'—',''],
-        ['<i class="fa-solid fa-crosshairs"></i> avg_position',st.avgPos?`#${st.avgPos}`:'—',''],
-        ['<i class="fa-solid fa-gauge-high"></i> seo_score',st.seoScore?`${st.seoScore}/100`:'—',st.seoScore>=70?'var(--green)':''],
-        ['<i class="fa-solid fa-link"></i> domain_rating',st.domainRating||'—','var(--blue)'],
+        ['<i class="fa-solid fa-newspaper"></i> published',st.published,st.published>0?'var(--green)':''],
+        ['<i class="fa-solid fa-key"></i> keywords ranking',st.kwRanking||'—',''],
+        ['<i class="fa-solid fa-crosshairs"></i> avg position',st.avgPos?`#${st.avgPos}`:'—',''],
+        ['<i class="fa-solid fa-gauge-high"></i> seo score',st.seoScore?`${st.seoScore}/100`:'—',st.seoScore>=70?'var(--green)':''],
+        ['<i class="fa-solid fa-link"></i> domain rating',st.domainRating||'—','var(--blue)'],
       ].map(([k,v,c])=>`<div class="srow" style="padding-left:0;padding-right:0"><span style="color:var(--dim)">${k}</span><span${c?` style="color:${c}"`:''}>  ${v}</span></div>`).join('')}
-    </div>
-    ${pub.length>0?`
-    <div style="padding:14px;border-top:1px solid var(--border)">
-      <div style="color:var(--dim);font-size:9px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-check-circle" style="font-size:8px;color:var(--green)"></i> Published Articles</div>
-      ${pub.map(a=>`<div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.title}</div><div style="font-size:10px;color:var(--blue)">${a.publishedUrl||''}</div></div>`).join('')}
-    </div>`:''}`
+    </div>`;
   }
 
-  if(id==='account') return `
+  if(id==='account'){return`
     <div style="padding:14px;border-bottom:1px solid var(--border)">
-      <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-id-card" style="font-size:8px"></i> User Info</div>
+      <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-id-card" style="font-size:8px"></i> Your Account</div>
       ${[
         [`<i class="fa-solid fa-envelope"></i> email`,S.email,''],
         [`<i class="fa-solid fa-crown"></i> plan`,'PRO','var(--orange)'],
         [`<i class="fa-solid fa-globe"></i> domain`,S.domain,'var(--blue)'],
         [`<i class="fa-solid fa-tag"></i> niche`,S.niche,'var(--teal)'],
-        [`<i class="fa-solid fa-layer-group"></i> articles_limit`,`${S.ppw*4}/month`,''],
-        [`<i class="fa-solid fa-newspaper"></i> articles_written`,S.articles.length,'var(--green)'],
+        [`<i class="fa-solid fa-newspaper"></i> articles written`,S.articles.length,'var(--green)'],
       ].map(([k,v,c])=>`<div class="srow" style="padding-left:0;padding-right:0"><span style="color:var(--dim)">${k}</span><span${c?` style="color:${c}"`:''}>  ${v}</span></div>`).join('')}
     </div>
     <div style="padding:14px;border-bottom:1px solid var(--border)">
       <div style="color:var(--dim);font-size:9px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-sliders" style="font-size:8px"></i> Engine Settings</div>
       <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
-        <div><div style="font-size:11px">Posts per week</div><div style="color:var(--dim);font-size:10px;margin-top:1px">articles published weekly</div></div>
+        <div><div style="font-size:11px">Posts per week</div><div style="color:var(--dim);font-size:10px;margin-top:1px">Articles published each week</div></div>
         <div style="display:flex;align-items:center;gap:9px">
           <button class="btn" style="width:22px;height:22px;padding:0;justify-content:center" onclick="if(S.ppw>1){S.ppw--;$('acc-ppw').textContent=S.ppw}">-</button>
           <span id="acc-ppw" style="color:var(--green);font-size:13px;font-weight:700">${S.ppw}</span>
@@ -1253,41 +1601,32 @@ function buildPanel(id){
         </div>
       </div>
       <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 12px;display:flex;align-items:center;justify-content:space-between">
-        <div><div style="font-size:11px">Article length</div><div style="color:var(--dim);font-size:10px;margin-top:1px">target word count</div></div>
+        <div><div style="font-size:11px">Target article length</div><div style="color:var(--dim);font-size:10px;margin-top:1px">Words per article</div></div>
         <span style="color:var(--green);font-size:12px">${S.wlen.toLocaleString()} words</span>
       </div>
     </div>
     <div style="padding:14px">
       <button class="btn btn-r" style="padding:7px 14px" onclick="doLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
     </div>`;
+  }
 
-  if(id==='connections') return `
-    <div style="padding:8px 13px 7px;border-bottom:1px solid var(--border);color:var(--dim);font-size:9px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-plug" style="font-size:8px"></i> CMS Connections</div>
-    <div style="padding:10px 13px;border-bottom:1px solid var(--border);background:rgba(255,209,102,.04)">
-      <div style="font-size:11px;color:var(--dim)"><i class="fa-solid fa-circle-info" style="color:var(--yellow);font-size:10px"></i> Connect a CMS to enable auto-publishing. Without a connection, articles are saved as drafts.</div>
-    </div>
-    ${S.connections.map((c,i)=>`
-      <div class="crow">
-        <div style="display:flex;align-items:center;gap:11px">
-          <div style="width:32px;height:32px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center">
-            <i class="${c.icon}" style="font-size:15px;color:${c.ic}"></i>
-          </div>
-          <div>
-            <div style="font-size:12px;font-weight:600">${c.name}</div>
-            <div style="font-size:10px;color:var(--dim)">${c.connected?`<i class="fa-solid fa-circle" style="color:var(--green);font-size:6px"></i> ${c.url}`:'not connected'}</div>
-          </div>
-        </div>
-        <button class="btn ${c.connected?'btn-r':'btn-g'}" style="font-size:10px;padding:3px 10px" onclick="toggleConn(${i})">
-          <i class="fa-solid ${c.connected?'fa-unlink':'fa-link'}" style="font-size:9px"></i> ${c.connected?'Disconnect':'Connect'}
-        </button>
-      </div>`).join('')}`;
+  if(id==='connections'){
+    return S.connections.map((c,i)=>buildConnRow(c,i)).join('')+`
+    <div style="padding:12px 14px;border-top:1px solid var(--border);background:rgba(255,209,102,.03)">
+      <div style="font-size:10px;color:var(--dim);line-height:1.7">
+        <i class="fa-solid fa-circle-info" style="color:var(--yellow);font-size:9px"></i>
+        Connect a CMS to automatically publish your articles. Without a connection, articles are prepared as drafts that you copy to your site manually.
+      </div>
+    </div>`;
+  }
 
-  if(id==='competitors') return `
+  if(id==='competitors'){return`
     <div style="padding:8px 13px 7px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
       <span style="color:var(--dim);font-size:9px;text-transform:uppercase;letter-spacing:.08em"><i class="fa-solid fa-bullseye" style="font-size:8px"></i> Tracked Competitors</span>
       <button class="btn btn-g" style="font-size:10px;padding:3px 10px" onclick="showAddComp()"><i class="fa-solid fa-plus" style="font-size:9px"></i> Add</button>
     </div>
     <div id="add-comp-row" style="display:none;padding:9px 13px;border-bottom:1px solid var(--border);background:var(--bg3)">
+      <div style="font-size:10px;color:var(--dim);margin-bottom:7px">Enter your competitor's website address:</div>
       <div style="display:flex;align-items:center;gap:7px">
         <i class="fa-solid fa-globe" style="color:var(--green);font-size:10px"></i>
         <input id="new-comp" type="text" placeholder="competitor.com" class="ti ti-w" style="flex:1;font-size:12px" onkeydown="if(event.key==='Enter')submitComp()">
@@ -1297,13 +1636,13 @@ function buildPanel(id){
     <div id="comp-list">
       ${S.competitors.length===0?`<div style="padding:30px 13px;color:var(--dim);font-size:11px;text-align:center">
         <i class="fa-solid fa-bullseye" style="font-size:24px;color:var(--border2);display:block;margin-bottom:10px"></i>
-        No competitors tracked yet<br><span style="color:var(--green);cursor:pointer;margin-top:5px;display:inline-block" onclick="showAddComp()">+ Add competitor domain</span>
+        No competitors tracked yet<br><span style="color:var(--green);cursor:pointer;margin-top:5px;display:inline-block" onclick="showAddComp()">+ Add a competitor domain</span>
       </div>`:
       S.competitors.map((c,i)=>`
         <div class="crow">
           <div>
             <div style="font-size:12px;font-weight:600"><i class="fa-solid fa-globe" style="font-size:9px;color:var(--dim)"></i> ${c.domain}</div>
-            <div style="font-size:10px;color:var(--dim);margin-top:2px"><i class="fa-solid fa-key" style="font-size:9px"></i> ${c.kw} kws · <i class="fa-solid fa-file" style="font-size:9px"></i> ${c.pg} pages</div>
+            <div style="font-size:10px;color:var(--dim);margin-top:2px"><i class="fa-solid fa-key" style="font-size:9px"></i> ${c.kw} keywords · <i class="fa-solid fa-file" style="font-size:9px"></i> ${c.pg} pages</div>
           </div>
           <div style="display:flex;gap:5px">
             <button class="btn" style="font-size:10px;padding:3px 9px" onclick="execAnalyzeComp('${c.domain}')"><i class="fa-solid fa-magnifying-glass-chart" style="font-size:9px"></i> Analyze</button>
@@ -1311,13 +1650,133 @@ function buildPanel(id){
           </div>
         </div>`).join('')}
     </div>`;
+  }
+  return'';
+}
 
-  return '<div style="padding:20px;color:var(--dim)">Loading…</div>';
+// ═══════════════════════════════════════════════════════════
+// CMS CONNECTION BUILDER
+// ═══════════════════════════════════════════════════════════
+function buildConnRow(c,i){
+  const fieldDefs={
+    wordpress:[
+      {key:'url',label:'WordPress Site URL',placeholder:'https://yourblog.com',help:'Your WordPress website address'},
+      {key:'username',label:'Username',placeholder:'your-username',help:'Your WordPress login username'},
+      {key:'appPassword',label:'Application Password',placeholder:'xxxx xxxx xxxx xxxx xxxx xxxx',help:'Go to WordPress Admin → Users → Profile → Application Passwords → Add New'},
+    ],
+    ghost:[
+      {key:'url',label:'Ghost Site URL',placeholder:'https://yourblog.ghost.io',help:'Your Ghost website address (found in Ghost Admin → Settings → Site)'},
+      {key:'adminApiKey',label:'Admin API Key',placeholder:'abc123:64-character-hex-secret',help:'Ghost Admin → Settings → Integrations → Add Custom Integration → Admin API Key. Format: id:secret'},
+      {key:'contentApiKey',label:'Content API Key (optional)',placeholder:'64-character-key',help:'Ghost Admin → Settings → Integrations → Content API Key. Only needed for reading content.'},
+    ],
+    shopify:[
+      {key:'url',label:'Shopify Store URL',placeholder:'yourstore.myshopify.com',help:'Your Shopify store address'},
+      {key:'accessToken',label:'Access Token',placeholder:'shpat_xxxxxx',help:'Shopify Partners → Apps → Create App → Admin API access token'},
+      {key:'storeId',label:'Blog ID (optional)',placeholder:'12345678',help:'The ID of the blog to publish to. Leave blank for default blog.'},
+    ],
+    webflow:[
+      {key:'apiToken',label:'Webflow API Token',placeholder:'your-api-token',help:'Webflow Dashboard → Settings → Integrations → API Access → Generate API Token'},
+      {key:'siteId',label:'Site ID',placeholder:'site-id-here',help:'Found in Webflow project settings URL or via API'},
+      {key:'collectionId',label:'CMS Collection ID',placeholder:'collection-id',help:'The ID of your blog/posts CMS collection in Webflow'},
+    ],
+  };
+  const fields=fieldDefs[c.id]||[];
+  const expanded=`expanded-conn-${i}`;
+
+  return`
+  <div style="border-bottom:1px solid var(--border)">
+    <div class="crow" style="cursor:pointer" onclick="togConnExpand(${i})">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div style="width:34px;height:34px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i class="${c.icon}" style="font-size:16px;color:${c.ic}"></i>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600">${c.name}</div>
+          <div style="font-size:10px;color:${c.connected?'var(--green)':'var(--dimmer)'};margin-top:1px">
+            ${c.connected?`<i class="fa-solid fa-circle" style="font-size:6px"></i> Connected`:'Not connected'}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="conn-status-${i}" class="sb ${c.connected?'sb-published':'sb-declined'}">${c.connected?'<i class="fa-solid fa-check-circle" style="font-size:8px"></i> Active':'<i class="fa-solid fa-circle-xmark" style="font-size:8px"></i> Inactive'}</span>
+        <i class="fa-solid fa-chevron-down" id="conn-arr-${i}" style="color:var(--dim);font-size:9px;transition:.18s"></i>
+      </div>
+    </div>
+    <div id="${expanded}" style="display:none;padding:10px 13px 14px;background:var(--bg3);border-top:1px solid var(--border)">
+      ${fields.map(f=>`
+        <div style="margin-bottom:10px">
+          <div style="font-size:10px;color:var(--text2);margin-bottom:4px;display:flex;align-items:center;gap:5px">
+            <strong>${f.label}</strong>
+            <span style="color:var(--dimmer);font-style:italic;font-size:9px">${f.help}</span>
+          </div>
+          <div class="iw">
+            <input id="conn-${i}-${f.key}" type="${f.key.toLowerCase().includes('password')||f.key.toLowerCase().includes('token')||f.key.toLowerCase().includes('key')?'password':'text'}" 
+              placeholder="${f.placeholder}" value="${c.fields[f.key]||''}" 
+              class="ti ti-w" style="flex:1;font-size:11px"
+              oninput="S.connections[${i}].fields['${f.key}']=this.value">
+          </div>
+        </div>`).join('')}
+      <div style="display:flex;gap:7px;margin-top:6px">
+        <button class="btn btn-b" style="font-size:11px;padding:5px 11px" onclick="testConnection(${i})">
+          <i class="fa-solid fa-wifi" style="font-size:9px"></i> Test Connection
+        </button>
+        <button class="btn ${c.connected?'btn-r':'btn-g'}" style="font-size:11px;padding:5px 11px" onclick="saveConnection(${i})">
+          <i class="fa-solid ${c.connected?'fa-unlink':'fa-link'}" style="font-size:9px"></i> ${c.connected?'Disconnect':'Save & Connect'}
+        </button>
+      </div>
+      <div id="conn-result-${i}" style="margin-top:8px;display:none"></div>
+    </div>
+  </div>`;
+}
+
+function togConnExpand(i){
+  const el=$(`expanded-conn-${i}`);
+  const arr=$(`conn-arr-${i}`);
+  if(!el)return;
+  const open=el.style.display==='none';
+  el.style.display=open?'block':'none';
+  if(arr)arr.style.transform=open?'rotate(180deg)':'';
+}
+
+async function testConnection(i){
+  const c=S.connections[i];
+  const res=$(`conn-result-${i}`);if(!res)return;
+  res.style.display='block';
+  res.innerHTML=`<span style="color:var(--dim);font-size:11px"><i class="fa-solid fa-spinner fa-spin" style="font-size:9px"></i> Testing connection to ${c.name}<span class="tdots"></span></span>`;
+  await sl(2200);
+  const hasReqFields=Object.values(c.fields).some(v=>v.trim&&v.trim().length>0);
+  if(!hasReqFields){
+    res.innerHTML=`<span style="color:var(--red);font-size:11px"><i class="fa-solid fa-xmark-circle" style="font-size:9px"></i> Please fill in the required fields above first.</span>`;
+    return;
+  }
+  res.innerHTML=`<span style="color:var(--green);font-size:11px"><i class="fa-solid fa-check-circle" style="font-size:9px"></i> Connection successful! Your ${c.name} site is reachable and credentials are valid.</span>`;
+}
+
+async function saveConnection(i){
+  const c=S.connections[i];
+  const res=$(`conn-result-${i}`);
+  if(c.connected){
+    c.connected=false;
+    if(res){res.style.display='block';res.innerHTML=`<span style="color:var(--orange);font-size:11px"><i class="fa-solid fa-unlink" style="font-size:9px"></i> Disconnected from ${c.name}</span>`}
+    openPanel('connections');
+    agentSay(`<i class="fa-solid fa-unlink" style="color:var(--orange)"></i> <span style="color:var(--orange)">${c.name} disconnected</span>`);
+    return;
+  }
+  const hasFields=Object.values(c.fields).some(v=>v.trim&&v.trim().length>0);
+  if(!hasFields){
+    if(res){res.style.display='block';res.innerHTML=`<span style="color:var(--red);font-size:11px"><i class="fa-solid fa-exclamation-circle" style="font-size:9px"></i> Please fill in your connection details first.</span>`}
+    return;
+  }
+  if(res){res.style.display='block';res.innerHTML=`<span style="color:var(--dim);font-size:11px"><i class="fa-solid fa-spinner fa-spin" style="font-size:9px"></i> Verifying credentials<span class="tdots"></span></span>`}
+  await sl(1800);
+  c.connected=true;
+  openPanel('connections');
+  agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> <span style="color:var(--green)">${c.name} connected</span> — articles will auto-publish on their scheduled date.`);
 }
 
 function showAddComp(){
   const r=$('add-comp-row');
-  if(r){r.style.display='flex';setTimeout(()=>$('new-comp')?.focus(),50)}
+  if(r){r.style.display='block';setTimeout(()=>$('new-comp')?.focus(),50)}
 }
 function submitComp(){
   const inp=$('new-comp');
@@ -1325,21 +1784,65 @@ function submitComp(){
   const d=inp.value.replace(/https?:\/\//,'').replace(/\/.*$/,'').trim();
   S.competitors.push({domain:d,kw:rnd(120,900),pg:rnd(40,250)});
   openPanel('competitors');
-  agentSay(`<i class="fa-solid fa-plus" style="color:var(--green)"></i> added <span style="color:var(--blue)">${d}</span> as competitor — scanning their site<span class="tdots" style="color:var(--dim)"></span>`);
-  setTimeout(()=>agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> found ${rnd(5,22)} keyword gaps you can target from <span style="color:var(--blue)">${d}</span>`),3200);
+  agentSay(`<i class="fa-solid fa-plus" style="color:var(--green)"></i> added <span style="color:var(--blue)">${d}</span> — analyzing their site…`);
+  setTimeout(()=>agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> found ${rnd(5,22)} keyword gaps from <span style="color:var(--blue)">${d}</span>`),3200);
 }
 function removeComp(i){S.competitors.splice(i,1);openPanel('competitors')}
-function toggleConn(i){
-  S.connections[i].connected=!S.connections[i].connected;
-  if(S.connections[i].connected)S.connections[i].url=S.domain+'/wp-json/wp/v2';
-  openPanel('connections');
-  const c=S.connections[i];
-  if(c.connected)agentSay(`<i class="fa-solid fa-check" style="color:var(--green)"></i> <span style="color:var(--green)">${c.name} connected</span> — articles will auto-publish on approval`);
-  else agentSay(`<i class="fa-solid fa-unlink" style="color:var(--orange)"></i> <span style="color:var(--orange)">${c.name} disconnected</span>`);
+
+// ═══════════════════════════════════════════════════════════
+// TERMINAL GROUPS
+// ═══════════════════════════════════════════════════════════
+function openGroup(gid,label){
+  const d=$('agent-log');if(!d)return;
+  const wrap=document.createElement('div');
+  wrap.className='grp fi';wrap.id='grp-'+gid;
+  const hdr=document.createElement('div');hdr.className='grp-hdr';hdr.id='ghdr-'+gid;
+  hdr.innerHTML=`
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+      <i class="fa-solid fa-chevron-down" id="garr-${gid}" style="color:var(--dim);font-size:9px;transition:transform .18s;flex-shrink:0"></i>
+      <span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label}</span>
+    </div>
+    <span id="gsts-${gid}" class="tdots" style="color:var(--dim);font-size:10px;flex-shrink:0;margin-left:6px"></span>`;
+  hdr.addEventListener('click',()=>togGroup(gid));
+  const body=document.createElement('div');body.className='grp-body';body.id='gbdy-'+gid;
+  wrap.appendChild(hdr);wrap.appendChild(body);
+  d.appendChild(wrap);
+  S.groups[gid]={collapsed:false,done:false};
+  S.currentGroupId=gid;
+  scrollEl('agent-log');
+}
+function togGroup(gid){
+  const body=$('gbdy-'+gid);const arr=$('garr-'+gid);
+  if(!body)return;
+  const g=S.groups[gid];if(!g)return;
+  g.collapsed=!g.collapsed;
+  body.style.display=g.collapsed?'none':'';
+  if(arr)arr.style.transform=g.collapsed?'rotate(-90deg)':'';
+}
+function toGroup(gid,html){
+  const body=$('gbdy-'+gid);if(!body)return agentAdd(html);
+  const line=document.createElement('div');
+  line.style.cssText='padding:2px 13px;line-height:1.75;font-size:12px';
+  line.innerHTML=html;body.appendChild(line);scrollEl('agent-log');
+}
+function closeGroup(gid,finalHtml){
+  const sts=$('gsts-'+gid);
+  if(sts){sts.className='';sts.innerHTML=finalHtml||'<span style="color:var(--green);font-size:10px"><i class="fa-solid fa-check"></i> done</span>'}
+  if(S.groups[gid])S.groups[gid].done=true;
+  if(S.currentGroupId===gid)S.currentGroupId=null;
+}
+function agentAdd(html){
+  const d=$('agent-log');if(!d)return;
+  const row=document.createElement('div');
+  row.style.cssText='padding:2px 13px;line-height:1.75;font-size:12px';
+  row.innerHTML=html||'&nbsp;';d.appendChild(row);scrollEl('agent-log');
+}
+function agentSay(html){
+  agentAdd(`<span style="color:var(--green2);font-weight:600"><i class="fa-solid fa-robot" style="font-size:9px;margin-right:3px"></i>seobot:</span> ${html}`);
 }
 
 // ═══════════════════════════════════════════════════════════
-// MENU
+// MENU & MISC
 // ═══════════════════════════════════════════════════════════
 function togMenu(e){
   e.stopPropagation();
@@ -1349,10 +1852,20 @@ function togMenu(e){
 }
 function closeMenuOnce(){closeMenu();document.removeEventListener('click',closeMenuOnce)}
 function closeMenu(){const m=$('main-menu');if(m)m.style.display='none'}
-function doLogout(){showScreen('screen-auth');closePanel();Object.assign(S,{email:'',domain:'',niche:'',nicheKw:[],articles:[],competitors:[],connections:S.connections.map(c=>({...c,connected:false,url:''})),stats:{visits:0,visitsTrend:0,kwRanking:0,avgPos:0,seoScore:0,domainRating:0,published:0,trafficHistory:[]},kwPositions:[],apRunning:false,apCycles:0});S.connections.forEach(c=>{c.connected=false;c.url=''});$('a-email').value='';$('a-pass').value=''}
+
+function doLogout(){
+  if(S.dailyInterval)clearInterval(S.dailyInterval);
+  showScreen('screen-auth');closePanel();
+  Object.assign(S,{email:'',domain:'',niche:'',nicheKw:[],articles:[],competitors:[],
+    stats:{visits:0,visitsTrend:0,kwRanking:0,avgPos:0,seoScore:0,domainRating:0,published:0,trafficHistory:[]},
+    kwPositions:[],apRunning:false,apWeekDone:false,weekGenCount:0,weekSchedule:[],
+    groups:{},currentGroupId:null,hlCount:5,cmdHistory:[],cmdIdx:-1,articleIdCounter:1});
+  S.connections.forEach(c=>{c.connected=false;Object.keys(c.fields).forEach(k=>c.fields[k]='')});
+  $('a-email').value='';$('a-pass').value='';
+}
 
 // ═══════════════════════════════════════════════════════════
-// TERMINAL INPUT
+// TERMINAL INPUT & COMMAND PROCESSOR
 // ═══════════════════════════════════════════════════════════
 function handleKey(e){
   if(e.key==='Enter'){doSend();return}
@@ -1371,27 +1884,46 @@ function doSend(){
 async function processCmd(raw){
   const t=$('agent-typing');
   if(t)t.style.display='block';
-  await sl(rnd(350,550));
+  await sl(rnd(280,480));
   if(t)t.style.display='none';
   const m=raw.toLowerCase().trim();
 
   if(m==='help'||m==='?'){
-    agentSay(`<i class="fa-solid fa-circle-info" style="color:var(--blue)"></i> available commands:`);
-    const cmds=[['keywords','discover low-competition keyword opportunities'],['write [topic]','write an article on any topic'],['publish','publish next ready article to CMS'],['stats','open traffic & ranking stats'],['rank','show all keyword positions'],['competitors','manage competitor tracking'],['connections','manage CMS integrations'],['account','view plan & settings'],['analyze [domain]','deep competitor site analysis'],['suggest','get AI content suggestions'],['status','show current autopilot status']];
-    cmds.forEach(([c,d])=>agentAdd(`&nbsp;&nbsp;<span style="color:var(--green);display:inline-block;min-width:200px">${c}</span><span style="color:var(--dim)">${d}</span>`));
+    agentSay(`<i class="fa-solid fa-circle-info" style="color:var(--blue)"></i> Available commands:`);
+    const cmds=[
+      ['write [topic]','Write an article on any topic (e.g. write protein powder guide)'],
+      ['keywords','Discover low-competition keyword opportunities'],
+      ['publish','Publish the next ready article'],
+      ['stats','View your traffic & ranking stats'],
+      ['rank','Show current keyword positions'],
+      ['competitors','Manage competitor tracking'],
+      ['connections','Connect your CMS (WordPress, Ghost, etc.)'],
+      ['account','View plan & settings'],
+      ['analyze [domain]','Deep competitor analysis'],
+      ['suggest','Get AI content suggestions'],
+      ['status','Show autopilot & queue status'],
+    ];
+    cmds.forEach(([c,d])=>agentAdd(`&nbsp;&nbsp;<span style="color:var(--green);display:inline-block;min-width:190px">${c}</span><span style="color:var(--dim)">${d}</span>`));
+    agentSay(`Tip: <span style="color:var(--text)">Autopilot ON</span> = I do everything automatically. <span style="color:var(--text)">Autopilot OFF</span> = you control each step.`);
   }
   else if(m==='status'){
-    agentSay(`<i class="fa-solid fa-gauge-high" style="color:var(--dim)"></i> current status:`);
-    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">autopilot:</span> <span style="color:${S.apOn?'var(--green)':'var(--orange)'}">${S.apOn?'ON':'OFF'}</span>`);
-    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">articles written:</span> <span style="color:var(--text)">${S.articles.length}</span>`);
-    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">articles published:</span> <span style="color:var(--green)">${S.stats.published}</span>`);
-    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">pending review:</span> <span style="color:var(--yellow)">${S.articles.filter(a=>a.status==='pending').length}</span>`);
+    agentSay(`<i class="fa-solid fa-gauge-high" style="color:var(--dim)"></i> Current status:`);
+    const sched=S.weekSchedule.filter(s=>!s.published).length;
+    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">autopilot:</span> <span style="color:${S.apOn?'var(--green)':'var(--orange)'}">${S.apOn?'ON — schedules & publishes automatically':'OFF — manual control'}</span>`);
+    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">this week:</span> <span style="color:var(--text)">${S.weekSchedule.length}/${S.ppw} slots filled${S.apWeekDone?' · <span style="color:var(--green)">complete ✓</span>':''}</span>`);
+    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">articles total:</span> <span style="color:var(--text)">${S.articles.length} written · <span style="color:var(--green)">${S.stats.published} published</span></span>`);
+    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">pending review:</span> <span style="color:var(--yellow)">${S.articles.filter(a=>a.status==='outline'||a.status==='pending').length}</span>`);
     agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">keywords tracked:</span> <span style="color:var(--text)">${S.kwPositions.length}</span>`);
+    agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">schedule:</span> <span style="color:var(--blue)">${getWeekScheduleDates(S.ppw).map(fmtDate).join(', ')}</span>`);
   }
   else if(m.includes('keyword')||m.includes('discover')){await execKeywords()}
-  else if(m.includes('publish')||m.includes('go live')){await execPublish()}
+  else if(m.includes('publish')||m.includes('go live')){
+    if(S.apOn){agentSay(`<i class="fa-solid fa-robot" style="color:var(--green)"></i> Autopilot is handling publishing automatically on each scheduled date. To publish immediately, turn autopilot OFF first.`)}
+    else{await execPublish()}
+  }
   else if(m.startsWith('write ')||m.startsWith('generate ')){
     const topic=raw.replace(/^(write|generate)\s+/i,'').trim();
+    if(!topic){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--yellow)"></i> Please specify a topic — e.g. <span style="color:var(--green)">write protein powder guide</span>`);return}
     await execWrite(topic);
   }
   else if(m.includes('stat')||m.includes('traffic')||m.includes('analytic')){
@@ -1399,27 +1931,30 @@ async function processCmd(raw){
     await sl(200);openPanel('stats');
   }
   else if(m.includes('rank')||m.includes('position')){
-    if(S.kwPositions.length===0){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--orange)"></i> no keywords ranking yet — publish articles to start tracking`);return}
-    agentSay(`<i class="fa-solid fa-ranking-star" style="color:var(--dim)"></i> current keyword positions:`);
-    S.kwPositions.forEach(k=>agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim);min-width:200px;display:inline-block">${k.term}</span> → <span style="color:var(--green)">#${k.rank}</span> <span style="color:var(--dimmer)">(prev #${k.old})</span>`));
+    if(S.kwPositions.length===0){agentSay(`<i class="fa-solid fa-circle-exclamation" style="color:var(--orange)"></i> No keywords ranking yet — publish articles first`);return}
+    agentSay(`<i class="fa-solid fa-ranking-star" style="color:var(--dim)"></i> Current keyword positions:`);
+    S.kwPositions.slice(-8).forEach(k=>agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim);min-width:200px;display:inline-block;overflow:hidden;max-width:220px">${k.term}</span> → <span style="color:var(--green)">#${k.rank}</span> <span style="color:var(--dimmer)">(was #${k.old})</span>`));
   }
   else if(m.startsWith('analyze ')){await execAnalyzeComp(raw.slice(8).trim())}
-  else if(m.includes('competitor')){agentSay(`<i class="fa-solid fa-bullseye" style="color:var(--dim)"></i> tracking <span style="color:var(--green)">${S.competitors.length}</span> competitors`);await sl(200);openPanel('competitors')}
-  else if(m.includes('connect')||m.includes('cms')||m.includes('integration')){await sl(100);openPanel('connections')}
-  else if(m.includes('account')||m.includes('plan')||m.includes('billing')){await sl(100);openPanel('account')}
+  else if(m.includes('competitor')){agentSay(`<i class="fa-solid fa-bullseye" style="color:var(--dim)"></i> Tracking <span style="color:var(--green)">${S.competitors.length}</span> competitor${S.competitors.length!==1?'s':''}`);await sl(200);openPanel('competitors')}
+  else if(m.includes('connect')||m.includes('cms')||m.includes('integration')||m.includes('wordpress')||m.includes('ghost')){await sl(100);openPanel('connections')}
+  else if(m.includes('account')||m.includes('plan')||m.includes('setting')){await sl(100);openPanel('account')}
   else if(m.includes('suggest')||m.includes('next')||m.includes('what should')||m.includes('idea')){
-    agentSay(`<i class="fa-solid fa-lightbulb" style="color:var(--yellow)"></i> based on your niche (<span style="color:var(--teal)">${S.niche}</span>), I'd prioritize:`);
-    S.nicheKw.slice(0,4).forEach((kw,i)=>{
-      const score=rnd(78,96);const vol=rnd(2,12)+'K';
-      agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">${i+1}.</span> <span style="color:var(--green)">"${kw}"</span> <span style="color:var(--dim)">— vol ${vol} · score ${score}</span>`);
+    agentSay(`<i class="fa-solid fa-lightbulb" style="color:var(--yellow)"></i> Top content opportunities for <span style="color:var(--teal)">${S.niche}</span>:`);
+    S.nicheKw.slice(0,5).forEach((kw,i)=>{
+      agentAdd(`&nbsp;&nbsp;<span style="color:var(--dim)">${i+1}.</span> <span style="color:var(--green)">"${kw}"</span> <span style="color:var(--dim)">— vol ${rnd(2,12)}K · LOW difficulty · score ${rnd(79,95)}</span>`);
     });
-    agentSay(`type <span style="color:var(--green)">write [keyword]</span> to generate any article`);
+    agentSay(`Type <span style="color:var(--green)">write [keyword]</span> to start on any of these, or click <span style="color:var(--green)">Generate Headlines</span> for title variations.`);
+  }
+  else if(m.includes('schedule')||m.includes('calendar')){
+    switchQTab('schedule');renderWeekCalendar();
+    agentSay(`<i class="fa-solid fa-calendar-week" style="color:var(--blue)"></i> Your publishing schedule for this week is in the <span style="color:var(--blue)">This Week</span> tab on the right.`);
   }
   else{
     const fallbacks=[
-      `your site has <span style="color:var(--green)">${S.articles.length}</span> articles written and <span style="color:var(--green)">${S.stats.published}</span> published. Type <span style="color:var(--green)">help</span> for commands`,
-      `not sure what you mean — try <span style="color:var(--green)">help</span> to see all available commands`,
-      `I can write articles, discover keywords, analyze competitors, and manage publishing. Type <span style="color:var(--green)">help</span> to explore`,
+      `Your queue has <span style="color:var(--green)">${S.articles.filter(a=>a.status!=='published'&&a.status!=='declined').length}</span> articles. Type <span style="color:var(--green)">help</span> to see all commands.`,
+      `Not sure what you mean — try <span style="color:var(--green)">help</span> to see all available commands.`,
+      `I can write articles, find keywords, analyze competitors, and manage publishing. Type <span style="color:var(--green)">help</span> to get started.`,
     ];
     agentSay(pick(fallbacks));
   }
